@@ -6,6 +6,7 @@ const root = path.resolve(import.meta.dir, "..");
 const out = path.join(root, "dist");
 const publicFiles = [
   "index.html",
+  "zest.html",
   "robots.txt",
   "sitemap.xml",
   "og-image.png",
