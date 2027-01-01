@@ -256,6 +256,9 @@
       --color-zest-main: oklch(53.283% 0.1670 39.20);  /* #b83e06 — main-page --accent-deep canvas + accent */
       --color-zest-accent-text: oklch(52.032% 0.1624 39.03); /* #b23c08 — main-page AA accent text on sand */
       --color-sand: oklch(91.726% 0.0133 82.40);       /* #e8e3da — main-page --bg */
+      --color-linen: oklch(95.603% 0.0115 84.58);      /* #f4f0e8 — main-page --bg-card-light */
+      --color-ink-deep: oklch(18.569% 0.0087 153.06);  /* #101411 — main-page --bg-card-dark */
+      --color-zest-on-dark: oklch(70.378% 0.1948 41.08); /* #ff6b2b — main-page --accent-on-dark */
       --color-zest-600: oklch(62.952% 0.1704 44.83);   /* supporting palette token */
       --color-zest-500: oklch(73.540% 0.1647 55.29);   /* #f6892d */
       --color-zest-400: oklch(82.017% 0.1203 62.04);   /* #fcb26f */
@@ -2099,17 +2102,23 @@
       border-color: var(--color-zest-main);
     }
 
-    /* Varied continuation surfaces: Cream -> Zest 300 -> Sand -> Honey 200 -> Main Zest -> Ink. */
+    /* Continuation surfaces: House/Ventures/About sand -> light Honey 200 FAQ -> Main Zest -> Ink. */
     .continuation {
       background: var(--color-cream);
     }
     #house.statement-section {
-      background: var(--color-cream);
+      background: var(--color-sand);
       border-top: 1px solid var(--color-line);
     }
     #ventures.ventures-section {
-      background: var(--color-zest-300);
+      background: var(--color-sand);
       border-top: 1px solid color-mix(in oklch, var(--color-ink) 16%, transparent);
+      /* Match the main kameli.in Ventures section palette. */
+      --bg-card-dark: var(--color-ink-deep);
+      --bg-card-light: var(--color-linen);
+      --accent-on-dark: var(--color-zest-on-dark);
+      --accent: var(--color-zest-main);
+      --accent-card-light: var(--color-zest-main);
     }
     #about.statement-section {
       background: var(--color-sand);
@@ -2129,7 +2138,7 @@
       color: var(--color-cream);
     }
 
-    /* Ventures controls + cards on Zest 300 */
+    /* Ventures controls + cards on sand (main kameli.in section palette) */
     .ventures-bar__title { color: var(--color-ink); }
     .ventures-bar__sub { color: var(--color-ink-600); }
     .track-btn {
@@ -2154,7 +2163,7 @@
       --card-ink: var(--color-ink);
       --card-muted: var(--color-ink-600);
       --card-accent: var(--color-zest-main);
-      --card-bg: var(--color-paper);
+      --card-bg: var(--color-linen);
       --card-border-subtle: color-mix(in oklch, var(--color-ink) 16%, transparent);
     }
     .hcard--light .blend-block--1,
@@ -2167,8 +2176,8 @@
     .hcard--light .bloom-layer--mid path { fill: var(--color-ink); }
     .hcard__visit:hover,
     .hcard--light .hcard__visit:hover {
-      background: var(--color-ink);
-      border-color: var(--color-ink);
+      background: var(--color-zest-main);
+      border-color: var(--color-zest-main);
       color: var(--color-cream);
     }
 
