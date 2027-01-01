@@ -1,0 +1,21 @@
+{
+  "name": "kameli-in",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kameli corporate identity single-page site for kameli.in — Cafe, Instant Coffee, Studio candles and B2B gifting & wholesale.",
+  "homepage": "https://kameli.in/",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "bun scripts/build.mjs",
+    "test": "bun test",
+    "secret-scan": "bun scripts/secret-scan.mjs",
+    "verify": "bun test && bun scripts/secret-scan.mjs",
+    "preview": "bun scripts/serve.mjs",
+    "deploy:cloudflare": "bun run build && cf deploy ./dist",
+    "deploy:dry-run": "bun run build && cf deploy ./dist --dry-run"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0"
+  }
+}

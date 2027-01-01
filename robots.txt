@@ -1,0 +1,8 @@
+# Kameli corporate single page — https://kameli.in/
+# Default-allow for search engines and AI answer-engine crawlers.
+# Deploy this file at the site origin root alongside index.html.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kameli.in/sitemap.xml
