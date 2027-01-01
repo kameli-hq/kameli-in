@@ -123,17 +123,19 @@ describe("Kameli launch assets", () => {
     const zest = read("zest.html");
     expect(zest).toContain('name="robots" content="noindex, nofollow"');
     expect(zest).toContain('rel="canonical" href="https://kameli.in/zest"');
+    expect(zest).toContain("--color-zest-main: oklch(53.283% 0.1670 39.20)");
     expect(zest).toContain("--color-zest-600: oklch(62.952% 0.1704 44.83)");
     expect(zest).toContain("--color-zest-200: oklch(94.062% 0.0401 79.48)");
-    expect(zest).toContain("Stage: Act 1 Zest 600 -> Act 2 Zest 200 -> Act 3 Zest 600 iris");
-    for (const oldHex of ["#B83E06", "#8F2F04", "#24130B", "#F6E7D8", "#FFB27A", "#115531", "#217B4F", "#2A9D67", "#CCEEDA"]) {
+    expect(zest).toContain("Stage: Act 1 main #b83e06 -> Act 2 Zest 200 -> Act 3 main iris");
+    for (const oldHex of ["#8F2F04", "#24130B", "#F6E7D8", "#FFB27A", "#115531", "#217B4F", "#2A9D67", "#CCEEDA"]) {
       expect(zest.toUpperCase()).not.toContain(oldHex.toUpperCase());
     }
     expect(zest.toLowerCase()).not.toContain("emerald");
     expect(zest.toLowerCase()).not.toContain("mint");
     expect(zest.toLowerCase()).not.toContain("17, 85, 49");
-    expect(zest).toContain(".header-strip.is-on-zest .brand-mark");
-    expect(zest).toContain(".header-strip.is-on-dark .brand-mark");
+    expect(zest).toContain(".header-strip.is-on-main,");
+    expect(zest).toContain(".header-strip.is-on-dark {");
+    expect(zest).toContain("color: var(--color-paper);");
     expect(zest).toContain("background: transparent;");
     expect(zest).toContain('aria-hidden="true" inert');
     expect(zest).toContain('role="group" aria-label="Direct links to Kameli destinations"');
