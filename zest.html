@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Zest-first accessible theme variation of index.html — preview at /zest (noindex). -->
+<!-- Zest 600 accessible theme variation of index.html — preview at /zest (noindex). Palette tokens are authored in OKLCH. -->
 <!--
   KAMELI — Corporate Identity Single Page
   Repository: https://github.com/kameli-hq/kameli-in
@@ -10,9 +10,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#B83E06">
+  <meta name="theme-color" content="oklch(62.952% 0.1704 44.83)">
   <meta name="robots" content="noindex, nofollow">
-  <title>KAMELI — Zest Theme Variation</title>
+  <title>KAMELI — Zest 600 Theme Variation</title>
   <link rel="canonical" href="https://kameli.in/zest">
   <meta
     name="description"
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
   <meta property="og:site_name" content="Kameli">
-  <meta property="og:url" content="https://kameli.in/zest.html">
+  <meta property="og:url" content="https://kameli.in/zest">
   <meta property="og:title" content="KAMELI — Cafe, Instant Coffee, Studio Candles &amp; B2B">
   <meta
     property="og:description"
@@ -43,7 +43,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D94E0E'/%3E%3Cg fill='none' stroke='%23FBF7F0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.5 6V26'/%3E%3Cpath d='M11.5 18.6 20.4 12.6'/%3E%3Cpath d='M16.2 16.2 22.6 26'/%3E%3C/g%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d95f19'/%3E%3Cg fill='none' stroke='%23fcf6e9' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.5 6V26'/%3E%3Cpath d='M11.5 18.6 20.4 12.6'/%3E%3Cpath d='M16.2 16.2 22.6 26'/%3E%3C/g%3E%3C/svg%3E"
   >
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -252,28 +252,46 @@
     }
 
     :root {
+      /* ── Zest 600 palette (OKLCH theme tokens) ─────────────────────────── */
+      --color-zest-600: oklch(62.952% 0.1704 44.83);   /* #d95f19 — main theme */
+      --color-zest-500: oklch(73.540% 0.1647 55.29);   /* #f6892d */
+      --color-zest-400: oklch(82.017% 0.1203 62.04);   /* #fcb26f */
+      --color-zest-300: oklch(89.983% 0.0706 71.57);   /* #fcd7ab */
+      --color-zest-200: oklch(94.062% 0.0401 79.48);   /* #fae9ce */
+      --color-honey-400: oklch(85.982% 0.1102 77.78);  /* #f9c87b */
+      --color-honey-200: oklch(93.024% 0.0551 81.32);  /* #fbe5bf */
+      --color-emerald-700: oklch(39.865% 0.0895 154.89); /* #115531 */
+      --color-emerald-600: oklch(51.918% 0.1089 157.29); /* #217b4f */
+      --color-emerald-500: oklch(61.949% 0.1302 157.96); /* #2a9d67 */
+      --color-mint-200: oklch(91.915% 0.0446 159.60);  /* #cceeda */
+      --color-cream: oklch(97.428% 0.0183 86.15);      /* #fcf6e9 */
+      --color-paper: oklch(98.901% 0.0073 80.72);      /* #fefbf6 */
+      --color-ink: oklch(21.924% 0.0189 151.36);       /* #141d16 */
+      --color-ink-600: oklch(44.109% 0.0205 145.22);   /* #4c564c */
+      --color-line: oklch(88.066% 0.0189 110.10);      /* #d8d9cb */
+
       /* Kameli "Bloom, Printed" meets kinetic Swiss poster system */
-      --bg: #E8E3DA;
-      --bg-card-light: #F4F0E8;
-      --bg-card-dark: #101411;
-      --ink: #141D16;
-      --ink-muted: #565048;
-      --ink-muted-light-card: #514B43;
-      --ink-statement-start: #AEA698;
-      --ink-watermark: rgba(20, 29, 22, 0.08);
-      --rule: rgba(20, 29, 22, 0.16);
+      --bg: var(--color-zest-600);
+      --bg-card-light: var(--color-paper);
+      --bg-card-dark: var(--color-ink);
+      --ink: var(--color-ink);
+      --ink-muted: var(--color-ink-600);
+      --ink-muted-light-card: var(--color-ink-600);
+      --ink-statement-start: var(--color-ink-600);
+      --ink-watermark: color-mix(in oklch, var(--color-ink) 10%, transparent);
+      --rule: color-mix(in oklch, var(--color-ink) 22%, transparent);
 
       /* Electric Kameli Zest (brand accent) */
-      --accent: #D94E0E;        /* large display, torus, marks, giant dot */
-      --accent-text: #B23C08;   /* 4.64:1 AA on --bg */
-      --accent-card-light: #BD4109; /* 4.71:1 AA on --bg-card-light */
-      --accent-deep: #B83E06;   /* 5.27:1 AA with #FBF7F0 on full-bleed Act 3 */
-      --accent-on-dark: #FF6B2B;/* 6.54:1 AA on --bg-card-dark */
-      --cream: #FBF7F0;
-      --text-on-dark: #F2EDE3;
-      --text-on-dark-muted: #BFB7A8;
-      --emerald: #1E513B;
-      --honey: #F2C97D;
+      --accent: var(--color-zest-600);
+      --accent-text: var(--color-emerald-700);
+      --accent-card-light: var(--color-emerald-700);
+      --accent-deep: var(--color-emerald-700);
+      --accent-on-dark: var(--color-honey-400);
+      --cream: var(--color-cream);
+      --text-on-dark: var(--color-cream);
+      --text-on-dark-muted: var(--color-line);
+      --emerald: var(--color-emerald-600);
+      --honey: var(--color-honey-400);
 
       /* Typography */
       --font-display: "Clash Grotesk", "Space Grotesk", system-ui, -apple-system, sans-serif;
@@ -298,7 +316,7 @@
       --ease-iris: cubic-bezier(0.18, 1, 0.78, 1);
       --iris-duration: 1.55s;
 
-      --focus-ring: 2px solid var(--accent-text);
+      --focus-ring: 2px solid var(--color-ink);
     }
 
     @supports (height: 100dvh) {
@@ -1894,212 +1912,284 @@
       .hcard__toggle { justify-content: center; }
       .footer-nav__sep { display: none; }
     }
-  
-    /* ─────────────────────────────────────────────────────────────────────────
-     * ZEST-FIRST ACCESSIBLE VARIATION
-     * Primary theme variable: --zest (#D94E0E)
-     * Main canvas shade: --zest-canvas (#B83E06) — keeps normal text AA:
-     *   cream #FFF8F0 = 5.35:1, peach #FCE6D3 = 4.66:1 on canvas.
-     * Supporting surfaces: warm dark ink, soft peach-cream, honey, apricot.
+      /* ─────────────────────────────────────────────────────────────────────────
+     * ZEST 600 THEME — OKLCH palette, varied section surfaces, accessible AA
+     * Main theme: --color-zest-600 (oklch(62.952% 0.1704 44.83) / #d95f19)
+     *   Ink on Zest 600 = 4.60:1 AA for normal text.
+     *   Zest 600 is reserved for large text/decor on light surfaces.
      * ───────────────────────────────────────────────────────────────────────── */
     :root {
-      --zest: #D94E0E;
-      --zest-canvas: #B83E06;
-      --zest-deep: #8F2F04;
-      --zest-dark: #24130B;
-      --zest-cream: #FFF8F0;
-      --zest-peach: #FCE6D3;
-      --zest-soft: #F6E7D8;
-      --zest-honey: #F2C97D;
-      --zest-apricot: #FFB27A;
-      --zest-muted: #5A3420;
-      --zest-amber: #B86512;
-
-      --bg: var(--zest-canvas);
-      --bg-card-light: var(--zest-soft);
-      --bg-card-dark: var(--zest-dark);
-      --ink: var(--zest-cream);
-      --ink-muted: var(--zest-peach);
-      --ink-muted-light-card: var(--zest-muted);
-      --ink-statement-start: var(--zest-peach);
-      --ink-watermark: rgba(255, 248, 240, 0.14);
-      --rule: rgba(255, 248, 240, 0.34);
-      --accent: var(--zest-honey);
-      --accent-text: #FFE8D4;
-      --accent-card-light: #8A2D04;
-      --accent-deep: var(--zest-deep);
-      --accent-on-dark: var(--zest-apricot);
-      --cream: var(--zest-cream);
-      --text-on-dark: var(--zest-cream);
-      --text-on-dark-muted: var(--zest-peach);
-      --honey: var(--zest-honey);
-      --emerald: #1E513B;
-      --focus-ring: 2px solid var(--zest-cream);
+      --ease-iris: cubic-bezier(0.65, 0, 0.35, 1);
+      --iris-duration: 1.55s;
     }
 
     ::selection {
-      background: var(--zest-honey);
-      color: var(--zest-dark);
+      background: var(--color-honey-400);
+      color: var(--color-ink);
     }
 
     :focus-visible {
-      outline: 2px solid var(--zest-cream);
+      outline: 2px solid var(--color-paper);
       outline-offset: 3px;
-      box-shadow: 0 0 0 5px var(--zest-dark);
+      box-shadow: 0 0 0 5px var(--color-ink);
+    }
+    .header-strip :focus-visible,
+    .header-strip.is-act3 :focus-visible,
+    .header-strip.is-scrolled-on-accent :focus-visible {
+      outline-color: var(--color-ink);
+      box-shadow: 0 0 0 4px var(--color-paper);
     }
 
     .skip-link {
-      background: var(--zest-dark);
-      color: var(--zest-cream);
+      background: var(--color-ink);
+      color: var(--color-cream);
     }
     .skip-link:focus {
-      outline: 2px solid var(--zest-honey);
+      outline: 2px solid var(--color-honey-400);
       outline-offset: 3px;
     }
 
-    /* Header surfaces stay opaque so contrast never depends on content behind blur. */
-    .header-strip.is-scrolled {
-      background: var(--zest-canvas);
-      color: var(--zest-cream);
-      border-bottom-color: var(--rule);
+    /* Header: Ink on Zest 600 (4.60:1), Ink on Act 2 light surface, opaque Paper when scrolled. */
+    .header-strip,
+    .header-strip.is-act2,
+    .header-strip.is-act3 {
+      color: var(--color-ink);
     }
+    .header-strip.is-scrolled,
     .header-strip.is-scrolled-on-accent {
-      background: var(--zest-deep);
-      border-bottom-color: rgba(255, 248, 240, 0.24);
-      color: var(--zest-cream);
+      background: color-mix(in oklch, var(--color-paper) 94%, transparent);
+      color: var(--color-ink);
+      border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 18%, transparent);
+    }
+    .hdr-letter.is-hot,
+    .header-strip.is-act3 .hdr-letter.is-hot {
+      fill: var(--color-paper);
+    }
+    .header-strip.is-act2 .hdr-letter.is-hot,
+    .header-strip.is-scrolled .hdr-letter.is-hot,
+    .header-strip.is-scrolled-on-accent .hdr-letter.is-hot {
+      fill: var(--color-zest-600);
     }
 
     @media (max-width: 680px) {
       .top-nav__links {
-        background: var(--zest-dark);
-        color: var(--zest-cream);
-        border-color: rgba(255, 248, 240, 0.24);
+        background: var(--color-ink);
+        color: var(--color-cream);
+        border-color: color-mix(in oklch, var(--color-cream) 18%, transparent);
       }
     }
 
-    /* Act 2 display line uses the high-contrast warm peach instead of honey. */
+    /* Stage: Act 1 Zest 600 -> Act 2 Zest 200 -> Act 3 Zest 600 iris over Zest 200. */
+    .stage {
+      background: var(--color-zest-600);
+      color: var(--color-ink);
+      transition: background-color 0.55s var(--ease-out-flow), color 0.35s var(--ease-out-flow);
+    }
+    .stage[data-act="2"],
+    .stage[data-act="3"] {
+      background: var(--color-zest-200);
+    }
+    html.intro-scrollable .stage {
+      background: var(--color-zest-600);
+    }
+    .third-act-red {
+      background: var(--color-zest-600);
+    }
+
+    .hero-hl {
+      color: var(--color-ink);
+    }
     .hero-hl.is-second,
     .hero-hl.is-second .hl-char {
-      color: var(--accent-text);
+      color: var(--color-ink);
+    }
+    .third-act-hl,
+    .third-act-hl .hl-char {
+      color: var(--color-ink);
     }
 
-    /* Stage controls */
-    .stage-foot__cue {
-      border-color: var(--zest-peach);
+    .stage-foot,
+    .stage-foot__meta,
+    .skip-intro-link {
+      color: var(--color-ink);
     }
-    .stage-foot__cue:hover {
-      background: var(--zest-cream);
-      border-color: var(--zest-cream);
-      color: var(--zest-dark);
+    .skip-intro-link:hover {
+      color: var(--color-ink);
+      border-bottom-color: var(--color-ink);
+    }
+    .stage-foot__cue {
+      color: var(--color-ink);
+      border-color: var(--color-ink);
     }
     .stage-foot__cue--on-accent {
-      border-color: var(--zest-cream);
-      color: var(--zest-cream);
+      color: var(--color-ink);
+      border-color: var(--color-ink);
+    }
+    .stage-foot__cue:hover {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-cream);
     }
     .stage-foot__cue--on-accent:hover {
-      background: var(--zest-cream);
-      border-color: var(--zest-cream);
-      color: var(--zest-deep);
+      background: var(--color-cream);
+      border-color: var(--color-cream);
+      color: var(--color-emerald-700);
     }
 
-    .sound-btn {
-      background: rgba(255, 248, 240, 0.12);
-      border-color: var(--zest-peach);
-      color: var(--zest-cream);
-    }
-    .sound-btn:hover {
-      background: var(--zest-cream);
-      border-color: var(--zest-cream);
-      color: var(--zest-dark);
-    }
+    .sound-btn,
     .sound-btn--on-accent {
-      background: rgba(255, 248, 240, 0.16);
-      border-color: var(--zest-cream);
-      color: var(--zest-cream);
+      background: var(--color-paper);
+      border-color: var(--color-ink);
+      color: var(--color-ink);
     }
+    .sound-btn:hover,
     .sound-btn--on-accent:hover {
-      background: var(--zest-cream);
-      border-color: var(--zest-cream);
-      color: var(--zest-deep);
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-cream);
     }
 
+    .act-rail__dot::before {
+      border-color: var(--color-ink);
+    }
+    .act-rail__dot[aria-current="step"]::before,
+    .act-rail.is-on-accent .act-rail__dot[aria-current="step"]::before {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+    }
     .act-rail.is-on-accent .act-rail__dot::before {
-      border-color: var(--zest-cream);
+      border-color: var(--color-ink);
     }
 
-    /* Light cards use warm ink on soft peach; dark cards stay deep warm ink. */
+    /* Varied continuation surfaces: Cream -> Zest 300 -> Mint 200 -> Paper -> Zest 600 -> Ink. */
+    .continuation {
+      background: var(--color-cream);
+    }
+    #house.statement-section {
+      background: var(--color-cream);
+      border-top: 1px solid var(--color-line);
+    }
+    #ventures.ventures-section {
+      background: var(--color-zest-300);
+      border-top: 1px solid color-mix(in oklch, var(--color-ink) 16%, transparent);
+    }
+    #about.statement-section {
+      background: var(--color-mint-200);
+      border-top: 1px solid color-mix(in oklch, var(--color-ink) 14%, transparent);
+    }
+    #faq.faq-section {
+      background: var(--color-paper);
+      border-top: 1px solid var(--color-line);
+    }
+    #wall-section.wall-section {
+      background: var(--color-zest-600);
+      border-top: 1px solid color-mix(in oklch, var(--color-ink) 22%, transparent);
+      border-bottom: 1px solid var(--color-ink);
+    }
+    #visit.site-footer {
+      background: var(--color-ink);
+      color: var(--color-cream);
+    }
+
+    /* Ventures controls + cards on Zest 300 */
+    .ventures-bar__title { color: var(--color-ink); }
+    .ventures-bar__sub { color: var(--color-ink-600); }
+    .track-btn {
+      border-color: var(--color-ink);
+      color: var(--color-ink);
+    }
+    .track-btn:hover:not(:disabled) {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-cream);
+    }
+    .hscroll-track {
+      border-top-color: var(--color-ink);
+      border-bottom-color: var(--color-ink);
+    }
+    .hcard {
+      --card-border-subtle: color-mix(in oklch, var(--color-cream) 20%, transparent);
+      border-left-color: var(--color-ink);
+      border-right-color: var(--color-ink);
+    }
     .hcard--light {
-      --card-ink: var(--zest-dark);
-      --card-muted: var(--zest-muted);
-      --card-accent: var(--accent-card-light);
-      --card-bg: var(--zest-soft);
-      --card-border-subtle: rgba(36, 19, 11, 0.18);
+      --card-ink: var(--color-ink);
+      --card-muted: var(--color-ink-600);
+      --card-accent: var(--color-emerald-700);
+      --card-bg: var(--color-paper);
+      --card-border-subtle: color-mix(in oklch, var(--color-ink) 16%, transparent);
     }
     .hcard--light .blend-block--1,
-    .hcard--light .blend-block--5 {
-      fill: var(--zest-deep);
-    }
-    .hcard--light .blend-block--2 {
-      fill: var(--zest-amber);
-    }
-    .hcard--light .blend-block--3 {
-      fill: var(--zest-dark);
-    }
-    .hcard--light .blend-block--4 {
-      fill: var(--emerald);
-    }
+    .hcard--light .blend-block--5 { fill: var(--color-zest-600); }
+    .hcard--light .blend-block--2 { fill: var(--color-honey-400); }
+    .hcard--light .blend-block--3 { fill: var(--color-ink); }
+    .hcard--light .blend-block--4 { fill: var(--color-emerald-600); }
     .hcard--light .bloom-layer--outer path,
-    .hcard--light .bloom-layer--core path {
-      fill: var(--zest-deep);
-    }
-    .hcard--light .bloom-layer--mid path {
-      fill: var(--zest-dark);
-    }
-
-    .track-btn:hover:not(:disabled) {
-      background: var(--zest-cream);
-      border-color: var(--zest-cream);
-      color: var(--zest-dark);
+    .hcard--light .bloom-layer--core path { fill: var(--color-zest-600); }
+    .hcard--light .bloom-layer--mid path { fill: var(--color-ink); }
+    .hcard__visit:hover,
+    .hcard--light .hcard__visit:hover {
+      background: var(--color-emerald-700);
+      border-color: var(--color-emerald-700);
+      color: var(--color-cream);
     }
 
+    .house-seal:hover {
+      background: var(--color-emerald-700);
+      border-color: var(--color-emerald-700);
+      color: var(--color-cream);
+    }
     .house-seal:hover .house-seal__num {
-      color: var(--zest-honey);
+      color: var(--color-cream);
     }
 
+    /* FAQ links on Paper */
     .faq-answer a {
-      color: var(--zest-cream);
+      color: var(--color-emerald-700);
       text-decoration-thickness: 1.5px;
       text-underline-offset: 3px;
     }
     .faq-answer a:hover {
-      color: var(--zest-honey);
+      color: var(--color-ink);
     }
 
+    /* Footer on Ink */
+    .wall-orb {
+      background: var(--color-ink);
+      color: var(--color-cream);
+      box-shadow: 0 24px 64px color-mix(in oklch, var(--color-ink) 34%, transparent);
+    }
+    .wall-orb__script { color: var(--color-cream); }
+    .footer-meta-bar { color: var(--color-line); }
     .footer-meta-bar a {
-      color: var(--zest-cream);
-      border-bottom-color: var(--zest-peach);
+      color: var(--color-cream);
+      border-bottom-color: color-mix(in oklch, var(--color-cream) 60%, transparent);
       display: inline-flex;
       align-items: center;
       min-height: 24px;
       padding: 2px 0;
     }
     .footer-meta-bar a:hover {
-      color: var(--zest-cream);
-      border-bottom-color: var(--zest-cream);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      color: var(--color-honey-400);
+      border-bottom-color: var(--color-honey-400);
     }
-
+    .wordmark-svg { color: var(--color-cream); }
+    .wm-letter.is-hot { fill: var(--color-zest-600); }
+    .footer-hairline {
+      border-top-color: color-mix(in oklch, var(--color-cream) 30%, transparent);
+    }
     .footer-nav a {
+      color: var(--color-cream);
       min-width: 24px;
       justify-content: center;
       padding-left: 4px;
       padding-right: 4px;
     }
-
-    .wall-orb {
-      box-shadow: 0 24px 64px rgba(36, 19, 11, 0.34);
+    .footer-nav a:hover { color: var(--color-honey-400); }
+    .footer-nav__sep {
+      background: color-mix(in oklch, var(--color-cream) 30%, transparent);
     }
+    .footer-nav__copy { color: var(--color-line); }
 
   </style>
 </head>
@@ -2148,7 +2238,7 @@
     <h1 class="sr-only">Kameli — Cafe, Instant Coffee, Soy &amp; Beeswax Jar Candles &amp; Corporate Gifting in Greater Noida</h1>
 
     <!-- 3-Act Kinetic Stage -->
-    <section class="stage" id="stage" aria-label="Kameli introduction">
+    <section class="stage" id="stage" data-act="1" aria-label="Kameli introduction">
       <div class="second-particles-wrap" id="second-particles-wrap" aria-hidden="true">
         <canvas id="second-particles-canvas"></canvas>
       </div>
@@ -2955,8 +3045,8 @@
         };
       }
 
-      var act2Ring = createParticleRing(secondCanvas, function () { return "#F2C97D"; }, 0.35);
-      var act3Particles = createParticleRing(thirdParticleCanvas, function () { return "#FFF8F0"; }, 0.37);
+      var act2Ring = createParticleRing(secondCanvas, function () { return "#d95f19"; }, 0.35);
+      var act3Particles = createParticleRing(thirdParticleCanvas, function () { return "#fefbf6"; }, 0.37);
 
       /* Generative organic crema/bloom torus for Act 3 (pure Canvas 2D — zero broken video assets) */
       var torusRaf = null;
@@ -2992,9 +3082,9 @@
 
         // Soft warm depth halo behind the torus
         var grad = ctx.createRadialGradient(cx, cy, innerR * 0.4, cx, cy, outerR * 1.05);
-        grad.addColorStop(0, "rgba(251, 247, 240, 0)");
-        grad.addColorStop(0.55, "rgba(242, 201, 125, 0.22)");
-        grad.addColorStop(1, "rgba(36, 19, 11, 0.32)");
+        grad.addColorStop(0, "rgba(254, 251, 246, 0)");
+        grad.addColorStop(0.55, "rgba(249, 200, 123, 0.26)");
+        grad.addColorStop(1, "rgba(20, 29, 22, 0.26)");
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(cx, cy, outerR * 1.02, 0, Math.PI * 2);
@@ -3015,14 +3105,14 @@
           var r = midR + Math.sin(phase * 1.5) * (band * 0.25);
           ctx.beginPath();
           ctx.arc(rx, ry, r, 0, Math.PI * 2);
-          ctx.strokeStyle = i % 3 === 0 ? "rgba(242, 201, 125, 0.26)" : "rgba(251, 247, 240, 0.16)";
+          ctx.strokeStyle = i % 3 === 0 ? "rgba(249, 200, 123, 0.32)" : "rgba(254, 251, 246, 0.22)";
           ctx.lineWidth = Math.max(1.5, size * 0.018 * (0.4 + 0.6 * (i / layers)));
           ctx.stroke();
         }
         ctx.restore();
 
         // Crisp subtle outer/inner hairline rims
-        ctx.strokeStyle = "rgba(251, 247, 240, 0.32)";
+        ctx.strokeStyle = "rgba(254, 251, 246, 0.42)";
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
@@ -3064,6 +3154,7 @@
       var touchStartY = null;
 
       function syncActChrome(nextAct) {
+        if (stage) stage.dataset.act = String(nextAct);
         headerStrip.classList.toggle("is-act2", nextAct === 2 && !unlocked);
         headerStrip.classList.toggle("is-act3", nextAct === 3 && !unlocked);
         if (actRail) {
@@ -3424,9 +3515,9 @@
           Math.round(a[1] + (b[1] - a[1]) * t) + "," +
           Math.round(a[2] + (b[2] - a[2]) * t) + ")";
       }
-      var START_RGB = [252, 230, 211];
-      var INK_RGB = [255, 248, 240];
-      var ACCENT_RGB = [255, 232, 212];
+      var START_RGB = [76, 86, 76];
+      var INK_RGB = [20, 29, 22];
+      var ACCENT_RGB = [17, 85, 49];
       var scrubRaf = null;
 
       function updateScrub() {
