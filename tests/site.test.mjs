@@ -119,6 +119,18 @@ describe("Kameli launch assets", () => {
     expect(closes).toBe(opens);
   });
 
+  test("zest variation is a noindex accessible preview with inert collapsed details", () => {
+    const zest = read("zest.html");
+    expect(zest).toContain('name="robots" content="noindex, nofollow"');
+    expect(zest).toContain('rel="canonical" href="https://kameli.in/zest.html"');
+    expect(zest).toContain("--zest: #D94E0E");
+    expect(zest).toContain("--zest-canvas: #B83E06");
+    expect(zest).toContain('aria-hidden="true" inert');
+    expect(zest).toContain('role="group" aria-label="Direct links to Kameli destinations"');
+    expect(read("package.json")).toContain("smoke:zest");
+    expect(read("sitemap.xml")).not.toContain("zest.html");
+  });
+
   test("CI runs touch smoke and never publishes releases", () => {
     const workflow = read(".github/workflows/verify.yml");
     expect(workflow).toContain("pull_request");
@@ -157,6 +169,7 @@ describe("Kameli launch assets", () => {
     const build = read("scripts/build.mjs");
     for (const file of [
       "index.html",
+      "zest.html",
       "robots.txt",
       "sitemap.xml",
       "og-image.png",

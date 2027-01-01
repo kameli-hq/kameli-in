@@ -8,6 +8,7 @@ Releases or tags; `master` is deployed continuously.
 
 ### Added
 
+- Zest-first accessible theme variation (`zest.html`): orange-led palette anchored on `--zest` with supporting deep zest, warm dark ink, soft peach, honey and apricot tokens; includes noindex preview metadata, inert collapsed details, top-level group semantics, automated axe-core WCAG 2.2 AA smoke and Playwright contrast audit.
 - Single-page Kameli corporate identity site (`index.html`) with kinetic three-act intro, house manifesto, alternating dark/light house cards for Kameli Cafe, Kameli Instant Coffee, Kameli Studio and Corporate Gifting & Wholesale, direct house seals, visible FAQ, and physics serif footer.
 - Reader-first copy refresh across the house statement, house cards, about section, CTA labels and FAQ: direct product facts, lived-moment benefits, and clearer B2B next step.
 - Search and AI discovery layer: canonical URL, index/follow robots meta, Open Graph/Twitter metadata, 1200×630 `og-image.png`, expanded JSON-LD `@graph` (`Organization`, `WebSite`, `WebPage`, `ItemList`, `FAQPage`), and matching visible FAQ answers.

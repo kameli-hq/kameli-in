@@ -10,12 +10,14 @@
     "test": "bun test",
     "secret-scan": "bun scripts/secret-scan.mjs",
     "smoke:touch": "bun run build && bun scripts/smoke-touch.mjs",
-    "verify": "bun test && bun scripts/secret-scan.mjs && bun run smoke:touch",
+    "smoke:zest": "bun run build && bun scripts/smoke-zest.mjs",
+    "verify": "bun test && bun scripts/secret-scan.mjs && bun run smoke:touch && bun run smoke:zest",
     "preview": "bun scripts/serve.mjs",
     "deploy:cloudflare": "bun run build && cf deploy ./dist",
     "deploy:dry-run": "bun run build && cf deploy ./dist --dry-run"
   },
   "devDependencies": {
+    "axe-core": "4.10.3",
     "cf": "^1.4.0",
     "playwright": "1.66.1"
   }

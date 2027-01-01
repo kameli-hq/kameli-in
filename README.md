@@ -27,10 +27,12 @@ The site is a single self-contained HTML page with no build step, plus the searc
 | `sitemap.xml` | Canonical-only sitemap for `https://kameli.in/`. |
 | `og-image.png` | 1200×630 corporate Open Graph / social preview card. |
 | `404.html` | Branded not-found page with `noindex, follow`. |
+| `zest.html` | Noindex preview of the accessible Zest-first theme variation (orange-led palette anchored on `--zest`). |
 | `public/fonts/` | Self-hosted Clash Grotesk, Epilogue and Mayonice font files plus license texts. |
 | `cloudflare.config.ts` | Declarative Cloudflare Worker config (`kameli-in`) with `kameli.in` and `www.kameli.in` custom domains. |
 | `scripts/build.mjs` | Copies only the public launch files and fonts into `dist/` for Cloudflare deployment. |
 | `scripts/smoke-touch.mjs` | Playwright Pixel 7 touch-emulation smoke test for CSS parsing, layout, mobile nav and FAQ anchor. |
+| `scripts/smoke-zest.mjs` | Playwright + axe-core WCAG 2.2 AA accessibility smoke for `zest.html` on desktop and Pixel 7 touch. |
 | `tests/site.test.mjs` | Launch regression suite for metadata, structured data, redirects, CSS integrity, assets and no-release CI guardrails. |
 | `scripts/secret-scan.mjs` | Pre-ship credential scan (report-only filenames, never echoes values). |
 | `.github/workflows/verify.yml` | Read-only CI: installs Chromium and runs the full verify suite on pushes and PRs to `dev` and `master`. |
@@ -93,6 +95,10 @@ bun run deploy:cloudflare   # builds dist/ then runs cf deploy ./dist
 
 GitHub Pages publishes the `master` branch root at <https://kameli-hq.github.io/kameli-in/>. It intentionally does not claim a custom domain so the Cloudflare Worker remains the production origin for `kameli.in`.
 
+### Theme variation — Zest first
+
+`zest.html` is the accessible orange-led variation preview at <https://kameli.in/zest.html> (noindex). It defines `--zest: #D94E0E` as the brand anchor and derives supporting tokens (`--zest-canvas: #B83E06`, deep, dark, soft, honey, apricot, cream) so the main canvas is Zest orange while normal text and controls pass WCAG AA contrast. Collapsed card details are `inert`, the house-link strip uses a non-landmark group, and `bun run verify` runs axe-core WCAG 2.2 AA checks on desktop and touch.
+
 ### Change flow — no releases
 
 `kameli.in` is a continuously deployed static site. This repository does **not** create GitHub Releases, version tags, or release packages, and `package.json` intentionally has no version field.
@@ -133,7 +139,7 @@ GitHub Pages publishes the `master` branch root at <https://kameli-hq.github.io/
 
 ## Verification evidence
 
-Run `bun run verify` before every merge/deploy. The suite checks canonical/indexability metadata, title and description limits, social image metadata, JSON-LD graph and FAQ parity, house redirects, brand email separation, CSS brace/media-query integrity, `robots.txt`, `sitemap.xml`, OG image dimensions/size, deploy configuration, CI no-release guardrails, secret scan, and a Playwright Pixel 7 touch-emulation smoke test (CSS rules, fixed header, mobile nav, FAQ jump, no horizontal overflow, zero errors). The same command runs in `.github/workflows/verify.yml` with read-only permissions. `bun run deploy:dry-run` validates the Cloudflare build without changing traffic.
+Run `bun run verify` before every merge/deploy. The suite checks canonical/indexability metadata, title and description limits, social image metadata, JSON-LD graph and FAQ parity, house redirects, brand email separation, CSS brace/media-query integrity, `robots.txt`, `sitemap.xml`, OG image dimensions/size, deploy configuration, CI no-release guardrails, secret scan, Playwright Pixel 7 touch-emulation smoke (CSS rules, fixed header, mobile nav, FAQ jump, no horizontal overflow, zero errors), and an axe-core WCAG 2.2 AA accessibility smoke of the Zest variation on desktop and touch. The same command runs in `.github/workflows/verify.yml` with read-only permissions. `bun run deploy:dry-run` validates the Cloudflare build without changing traffic.
 
 ## Ownership
 
