@@ -75,6 +75,50 @@ describe("Kameli launch assets", () => {
     expect(buf.length).toBeLessThan(300 * 1024);
   });
 
+  test("inline CSS has balanced braces and keeps desktop cursor rules scoped", () => {
+    const css = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || "";
+    let depth = 0;
+    let inComment = false;
+    let quote = null;
+    for (let i = 0; i < css.length; i++) {
+      const ch = css[i];
+      if (inComment) {
+        if (ch === "*" && css[i + 1] === "/") {
+          inComment = false;
+          i++;
+        }
+        continue;
+      }
+      if (quote) {
+        if (ch === "\\") {
+          i++;
+          continue;
+        }
+        if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === "/" && css[i + 1] === "*") {
+        inComment = true;
+        i++;
+        continue;
+      }
+      if (ch === '"' || ch === "'") {
+        quote = ch;
+        continue;
+      }
+      if (ch === "{") depth++;
+      else if (ch === "}") depth--;
+      if (depth < 0) break;
+    }
+    expect(depth).toBe(0);
+    const cursorBase = css.indexOf(".custom-cursor {");
+    expect(cursorBase).toBeGreaterThan(-1);
+    const prefix = css.slice(0, cursorBase);
+    const opens = (prefix.match(/\{/g) || []).length;
+    const closes = (prefix.match(/\}/g) || []).length;
+    expect(closes).toBe(opens);
+  });
+
   test("deployment and 404 assets exist", () => {
     expect(read("cloudflare.config.ts")).toContain('domains: ["kameli.in", "www.kameli.in"]');
     const build = read("scripts/build.mjs");
