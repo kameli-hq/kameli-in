@@ -97,7 +97,7 @@ GitHub Pages publishes the `master` branch root at <https://kameli-hq.github.io/
 
 ### Theme variation — Zest first
 
-`zest.html` is the accessible orange-led variation preview at <https://kameli.in/zest.html> (noindex). It defines `--zest: #D94E0E` as the brand anchor and derives supporting tokens (`--zest-canvas: #B83E06`, deep, dark, soft, honey, apricot, cream) so the main canvas is Zest orange while normal text and controls pass WCAG AA contrast. Collapsed card details are `inert`, the house-link strip uses a non-landmark group, and `bun run verify` runs axe-core WCAG 2.2 AA checks on desktop and touch.
+`zest.html` is the accessible orange-led variation preview at <https://kameli.in/zest> (noindex). It defines `--zest: #D94E0E` as the brand anchor and derives supporting tokens (`--zest-canvas: #B83E06`, deep, dark, soft, honey, apricot, cream) so the main canvas is Zest orange while normal text and controls pass WCAG AA contrast. Collapsed card details are `inert`, the house-link strip uses a non-landmark group, and `bun run verify` runs axe-core WCAG 2.2 AA checks on desktop and touch.
 
 ### Change flow — no releases
 
