@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- KAMELI — production page · Zest OKLCH theme · canvas #b83e06 -->
 <!--
   KAMELI — Corporate Identity Single Page
   Repository: https://github.com/kameli-hq/kameli-in
@@ -9,7 +10,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#E8E3DA">
+  <meta name="theme-color" content="oklch(53.283% 0.1670 39.20)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <title>KAMELI — Cafe, Instant Coffee, Studio Candles &amp; B2B</title>
   <link rel="canonical" href="https://kameli.in/">
@@ -42,7 +43,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D94E0E'/%3E%3Cg fill='none' stroke='%23FBF7F0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.5 6V26'/%3E%3Cpath d='M11.5 18.6 20.4 12.6'/%3E%3Cpath d='M16.2 16.2 22.6 26'/%3E%3C/g%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b83e06'/%3E%3Cg fill='none' stroke='%23fcf6e9' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.5 6V26'/%3E%3Cpath d='M11.5 18.6 20.4 12.6'/%3E%3Cpath d='M16.2 16.2 22.6 26'/%3E%3C/g%3E%3C/svg%3E"
   >
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,28 +252,48 @@
     }
 
     :root {
+      /* ── Zest 600 palette (OKLCH theme tokens) ─────────────────────────── */
+      --color-zest-main: oklch(53.283% 0.1670 39.20);  /* #b83e06 — main-page --accent-deep canvas + accent */
+      --color-zest-accent-text: oklch(52.032% 0.1624 39.03); /* #b23c08 — main-page AA accent text on sand */
+      --color-sand: oklch(91.726% 0.0133 82.40);       /* #e8e3da — main-page --bg */
+      --color-linen: oklch(95.603% 0.0115 84.58);      /* #f4f0e8 — main-page --bg-card-light */
+      --color-ink-deep: oklch(18.569% 0.0087 153.06);  /* #101411 — main-page --bg-card-dark */
+      --color-zest-on-dark: oklch(70.378% 0.1948 41.08); /* #ff6b2b — main-page --accent-on-dark */
+      --color-zest-600: oklch(62.952% 0.1704 44.83);   /* supporting palette token */
+      --color-zest-500: oklch(73.540% 0.1647 55.29);   /* #f6892d */
+      --color-zest-400: oklch(82.017% 0.1203 62.04);   /* #fcb26f */
+      --color-zest-300: oklch(89.983% 0.0706 71.57);   /* #fcd7ab */
+      --color-zest-200: oklch(94.062% 0.0401 79.48);   /* #fae9ce */
+      --color-honey-400: oklch(85.982% 0.1102 77.78);  /* #f9c87b */
+      --color-honey-200: oklch(93.024% 0.0551 81.32);  /* #fbe5bf */
+      --color-cream: oklch(97.428% 0.0183 86.15);      /* #fcf6e9 */
+      --color-paper: oklch(98.901% 0.0073 80.72);      /* #fefbf6 */
+      --color-ink: oklch(21.924% 0.0189 151.36);       /* #141d16 */
+      --color-ink-600: oklch(44.109% 0.0205 145.22);   /* #4c564c */
+      --color-line: oklch(88.066% 0.0189 110.10);      /* #d8d9cb */
+
       /* Kameli "Bloom, Printed" meets kinetic Swiss poster system */
-      --bg: #E8E3DA;
-      --bg-card-light: #F4F0E8;
-      --bg-card-dark: #101411;
-      --ink: #141D16;
-      --ink-muted: #565048;
-      --ink-muted-light-card: #514B43;
-      --ink-statement-start: #AEA698;
-      --ink-watermark: rgba(20, 29, 22, 0.08);
-      --rule: rgba(20, 29, 22, 0.16);
+      --bg: var(--color-zest-main);
+      --bg-card-light: var(--color-paper);
+      --bg-card-dark: var(--color-ink);
+      --ink: var(--color-ink);
+      --ink-muted: var(--color-ink-600);
+      --ink-muted-light-card: var(--color-ink-600);
+      --ink-statement-start: var(--color-ink-600);
+      --ink-watermark: color-mix(in oklch, var(--color-ink) 10%, transparent);
+      --rule: color-mix(in oklch, var(--color-ink) 22%, transparent);
 
       /* Electric Kameli Zest (brand accent) */
-      --accent: #D94E0E;        /* large display, torus, marks, giant dot */
-      --accent-text: #B23C08;   /* 4.64:1 AA on --bg */
-      --accent-card-light: #BD4109; /* 4.71:1 AA on --bg-card-light */
-      --accent-deep: #B83E06;   /* 5.27:1 AA with #FBF7F0 on full-bleed Act 3 */
-      --accent-on-dark: #FF6B2B;/* 6.54:1 AA on --bg-card-dark */
-      --cream: #FBF7F0;
-      --text-on-dark: #F2EDE3;
-      --text-on-dark-muted: #BFB7A8;
-      --emerald: #1E513B;
-      --honey: #F2C97D;
+      --accent: var(--color-zest-main);
+      --accent-text: var(--color-zest-accent-text);
+      --accent-card-light: var(--color-zest-main);
+      --accent-deep: var(--color-zest-main);
+      --accent-on-dark: var(--color-honey-400);
+      --cream: var(--color-cream);
+      --text-on-dark: var(--color-cream);
+      --text-on-dark-muted: var(--color-line);
+      
+      --honey: var(--color-honey-400);
 
       /* Typography */
       --font-display: "Clash Grotesk", "Space Grotesk", system-ui, -apple-system, sans-serif;
@@ -297,7 +318,7 @@
       --ease-iris: cubic-bezier(0.18, 1, 0.78, 1);
       --iris-duration: 1.55s;
 
-      --focus-ring: 2px solid var(--accent-text);
+      --focus-ring: 2px solid var(--color-ink);
     }
 
     @supports (height: 100dvh) {
@@ -1893,6 +1914,337 @@
       .hcard__toggle { justify-content: center; }
       .footer-nav__sep { display: none; }
     }
+      /* ─────────────────────────────────────────────────────────────────────────
+     * KAMELI MAIN ZEST THEME — OKLCH palette, varied section surfaces, AA
+     * Main canvas: --color-zest-main (oklch(53.283% 0.1670 39.20) / #b83e06)
+     *   Matches the main page's --accent-deep. Paper on main = 5.45:1 AA.
+     * Supporting palette: Zest 600→200, Honey, Cream, Paper, Ink, Ink 600, Line.
+     * ───────────────────────────────────────────────────────────────────────── */
+    :root {
+      --ease-iris: cubic-bezier(0.65, 0, 0.35, 1);
+      --iris-duration: 1.55s;
+    }
+
+    ::selection {
+      background: var(--color-honey-400);
+      color: var(--color-ink);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-paper);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 5px var(--color-ink);
+    }
+    .header-strip :focus-visible,
+    .header-strip.is-act3 :focus-visible,
+    .header-strip.is-scrolled-on-accent :focus-visible {
+      outline-color: var(--color-ink);
+      box-shadow: 0 0 0 4px var(--color-paper);
+    }
+    .header-strip.is-on-main :focus-visible,
+    .header-strip.is-on-dark :focus-visible {
+      outline-color: var(--color-paper);
+      box-shadow: 0 0 0 4px var(--color-ink);
+    }
+
+    .skip-link {
+      background: var(--color-ink);
+      color: var(--color-cream);
+    }
+    .skip-link:focus {
+      outline: 2px solid var(--color-honey-400);
+      outline-offset: 3px;
+    }
+
+    /* Header: transparent, whole header (logo + menu) morphs as one color. */
+    .header-strip,
+    .header-strip.is-act3 {
+      color: var(--color-ink);
+      background: transparent;
+    }
+    .header-strip.is-act2 {
+      color: var(--color-zest-accent-text);
+      background: transparent;
+    }
+    .header-strip.is-scrolled,
+    .header-strip.is-scrolled-on-accent {
+      background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-bottom-color: transparent;
+      color: var(--color-ink);
+    }
+    .header-strip.is-on-main,
+    .header-strip.is-on-dark {
+      color: var(--color-paper);
+    }
+    .brand-mark {
+      color: inherit;
+    }
+    .hdr-letter.is-hot {
+      fill: var(--color-zest-main);
+    }
+    .header-strip.is-on-main .hdr-letter.is-hot,
+    .header-strip.is-on-dark .hdr-letter.is-hot {
+      fill: var(--color-honey-400);
+    }
+
+    @media (max-width: 680px) {
+      .top-nav__links {
+        background: var(--color-ink);
+        color: var(--color-cream);
+        border-color: color-mix(in oklch, var(--color-cream) 18%, transparent);
+      }
+    }
+
+    /* Stage: Act 1 main #b83e06 -> Act 2 sand #e8e3da -> Act 3 main iris over sand. */
+    .stage {
+      background: var(--color-zest-main);
+      color: var(--color-paper);
+      transition: background-color 0.55s var(--ease-out-flow), color 0.35s var(--ease-out-flow);
+    }
+    .stage[data-act="2"] {
+      background: var(--color-sand);
+      color: var(--color-ink);
+    }
+    .stage[data-act="3"] {
+      background: var(--color-sand);
+    }
+    html.intro-scrollable .stage {
+      background: var(--color-zest-main);
+    }
+    .third-act-red {
+      background: var(--color-zest-main);
+    }
+
+    .hero-hl {
+      color: var(--color-paper);
+    }
+    .hero-hl.is-second,
+    .hero-hl.is-second .hl-char,
+    .stage[data-act="2"] .hero-hl,
+    .stage[data-act="2"] .hero-hl .hl-char {
+      color: var(--color-zest-main);
+    }
+    .third-act-hl,
+    .third-act-hl .hl-char {
+      color: var(--color-paper);
+    }
+
+    .stage-foot,
+    .stage-foot__meta,
+    .skip-intro-link {
+      color: var(--color-paper);
+    }
+    .skip-intro-link:hover {
+      color: var(--color-paper);
+      border-bottom-color: var(--color-paper);
+    }
+    .stage-foot__cue,
+    .stage-foot__cue--on-accent {
+      color: var(--color-paper);
+      border-color: var(--color-paper);
+    }
+    .stage-foot__cue:hover,
+    .stage-foot__cue--on-accent:hover {
+      background: var(--color-paper);
+      border-color: var(--color-paper);
+      color: var(--color-zest-main);
+    }
+    .stage[data-act="2"] .stage-foot,
+    .stage[data-act="2"] .stage-foot__meta,
+    .stage[data-act="2"] .skip-intro-link {
+      color: var(--color-ink);
+    }
+    .stage[data-act="2"] .skip-intro-link:hover {
+      color: var(--color-ink);
+      border-bottom-color: var(--color-ink);
+    }
+    .stage[data-act="2"] .stage-foot__cue {
+      color: var(--color-ink);
+      border-color: var(--color-ink);
+    }
+    .stage[data-act="2"] .stage-foot__cue:hover {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-paper);
+    }
+
+    .sound-btn,
+    .sound-btn--on-accent {
+      background: var(--color-paper);
+      border-color: var(--color-ink);
+      color: var(--color-ink);
+    }
+    .sound-btn:hover,
+    .sound-btn--on-accent:hover {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-cream);
+    }
+
+    .act-rail__dot::before {
+      border-color: var(--color-paper);
+    }
+    .act-rail__dot[aria-current="step"]::before,
+    .act-rail.is-on-accent .act-rail__dot[aria-current="step"]::before {
+      background: var(--color-paper);
+      border-color: var(--color-paper);
+    }
+    .act-rail.is-on-accent .act-rail__dot::before {
+      border-color: var(--color-paper);
+    }
+    .stage[data-act="2"] .act-rail__dot::before {
+      border-color: var(--color-ink);
+    }
+    .stage[data-act="2"] .act-rail__dot[aria-current="step"]::before {
+      background: var(--color-zest-main);
+      border-color: var(--color-zest-main);
+    }
+
+    /* Continuation surfaces: House/Ventures/About sand -> light Honey 200 FAQ -> Main Zest -> Ink. */
+    .continuation {
+      background: var(--color-cream);
+    }
+    #house.statement-section {
+      background: var(--color-sand);
+      border-top: 1px solid var(--color-line);
+    }
+    #ventures.ventures-section {
+      background: var(--color-sand);
+      border-top: 1px solid color-mix(in oklch, var(--color-ink) 16%, transparent);
+      /* Match the main kameli.in Ventures section palette. */
+      --bg-card-dark: var(--color-ink-deep);
+      --bg-card-light: var(--color-linen);
+      --accent-on-dark: var(--color-zest-on-dark);
+      --accent: var(--color-zest-main);
+      --accent-card-light: var(--color-zest-main);
+    }
+    #about.statement-section {
+      background: var(--color-sand);
+      border-top: 1px solid color-mix(in oklch, var(--color-ink) 14%, transparent);
+    }
+    #faq.faq-section {
+      background: var(--color-honey-200);
+      border-top: 1px solid color-mix(in oklch, var(--color-ink) 14%, transparent);
+    }
+    #wall-section.wall-section {
+      background: var(--color-zest-main);
+      border-top: 1px solid color-mix(in oklch, var(--color-ink) 22%, transparent);
+      border-bottom: 1px solid var(--color-ink);
+    }
+    #visit.site-footer {
+      background: var(--color-ink);
+      color: var(--color-cream);
+    }
+
+    /* Ventures controls + cards on sand (main kameli.in section palette) */
+    .ventures-bar__title { color: var(--color-ink); }
+    .ventures-bar__sub { color: var(--color-ink-600); }
+    .track-btn {
+      border-color: var(--color-ink);
+      color: var(--color-ink);
+    }
+    .track-btn:hover:not(:disabled) {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-cream);
+    }
+    .hscroll-track {
+      border-top-color: var(--color-ink);
+      border-bottom-color: var(--color-ink);
+    }
+    .hcard {
+      --card-border-subtle: color-mix(in oklch, var(--color-cream) 20%, transparent);
+      border-left-color: var(--color-ink);
+      border-right-color: var(--color-ink);
+    }
+    .hcard--light {
+      --card-ink: var(--color-ink);
+      --card-muted: var(--color-ink-600);
+      --card-accent: var(--color-zest-main);
+      --card-bg: var(--color-linen);
+      --card-border-subtle: color-mix(in oklch, var(--color-ink) 16%, transparent);
+    }
+    .hcard--light .blend-block--1,
+    .hcard--light .blend-block--5 { fill: var(--color-zest-main); }
+    .hcard--light .blend-block--2 { fill: var(--color-honey-400); }
+    .hcard--light .blend-block--3 { fill: var(--color-ink); }
+    .hcard--light .blend-block--4 { fill: var(--color-zest-500); }
+    .hcard--light .bloom-layer--outer path,
+    .hcard--light .bloom-layer--core path { fill: var(--color-zest-main); }
+    .hcard--light .bloom-layer--mid path { fill: var(--color-ink); }
+    .hcard__visit:hover,
+    .hcard--light .hcard__visit:hover {
+      background: var(--color-zest-main);
+      border-color: var(--color-zest-main);
+      color: var(--color-cream);
+    }
+
+    .house-seal:hover {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-cream);
+    }
+    .house-seal:hover .house-seal__num {
+      color: var(--color-cream);
+    }
+
+    .statement-copy em,
+    .statement-script,
+    .scrub-word--accent.is-static,
+    html:not(.js-ready) .scrub-word--accent {
+      color: var(--color-zest-main);
+    }
+
+    /* FAQ links on light honey */
+    .faq-answer a {
+      color: var(--color-zest-main);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .faq-answer a:hover {
+      color: var(--color-zest-accent-text);
+    }
+
+    /* Footer on Ink */
+    .wall-orb {
+      background: var(--color-ink);
+      color: var(--color-cream);
+      box-shadow: 0 24px 64px color-mix(in oklch, var(--color-ink) 34%, transparent);
+    }
+    .wall-orb__script { color: var(--color-cream); }
+    .footer-meta-bar { color: var(--color-line); }
+    .footer-meta-bar a {
+      color: var(--color-cream);
+      border-bottom-color: color-mix(in oklch, var(--color-cream) 60%, transparent);
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 2px 0;
+    }
+    .footer-meta-bar a:hover {
+      color: var(--color-honey-400);
+      border-bottom-color: var(--color-honey-400);
+    }
+    .wordmark-svg { color: var(--color-cream); }
+    .wm-letter.is-hot { fill: var(--color-zest-main); }
+    .footer-hairline {
+      border-top-color: color-mix(in oklch, var(--color-cream) 30%, transparent);
+    }
+    .footer-nav a {
+      color: var(--color-cream);
+      min-width: 24px;
+      justify-content: center;
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+    .footer-nav a:hover { color: var(--color-honey-400); }
+    .footer-nav__sep {
+      background: color-mix(in oklch, var(--color-cream) 30%, transparent);
+    }
+    .footer-nav__copy { color: var(--color-line); }
+
   </style>
 </head>
 <body>
@@ -1940,7 +2292,7 @@
     <h1 class="sr-only">Kameli — Cafe, Instant Coffee, Soy &amp; Beeswax Jar Candles &amp; Corporate Gifting in Greater Noida</h1>
 
     <!-- 3-Act Kinetic Stage -->
-    <section class="stage" id="stage" aria-label="Kameli introduction">
+    <section class="stage" id="stage" data-act="1" aria-label="Kameli introduction">
       <div class="second-particles-wrap" id="second-particles-wrap" aria-hidden="true">
         <canvas id="second-particles-canvas"></canvas>
       </div>
@@ -2089,7 +2441,7 @@
 
             <div class="hcard__detail-wrap">
               <div class="hcard__detail-inner">
-                <div class="hcard__detail" id="detail-cafe" aria-hidden="true">
+                <div class="hcard__detail" id="detail-cafe" aria-hidden="true" inert>
                   <p>
                     <strong>Coffee with a name and a date.</strong> Come for espresso, signature coffee, cold brew, frappes, teas and desserts; stay for proper food at a bistro table made for sitting down.
                   </p>
@@ -2142,14 +2494,14 @@
                 <rect class="blend-block blend-block--1" x="18" y="24" width="76" height="76" rx="18" fill="var(--accent)"/>
                 <path class="blend-block blend-block--2" d="M112 24H184C202 24 216 38 216 56V96H112V24Z" fill="var(--honey)"/>
                 <circle class="blend-block blend-block--3" cx="118" cy="126" r="36" fill="var(--ink)"/>
-                <path class="blend-block blend-block--4" d="M18 118H74V204C74 212 67 218 60 218H36C26 218 18 210 18 200V118Z" fill="var(--emerald)"/>
+                <path class="blend-block blend-block--4" d="M18 118H74V204C74 212 67 218 60 218H36C26 218 18 210 18 200V118Z" fill="var(--color-zest-500)"/>
                 <rect class="blend-block blend-block--5" x="148" y="138" width="72" height="80" rx="36" fill="var(--accent)"/>
               </svg>
             </div>
 
             <div class="hcard__detail-wrap">
               <div class="hcard__detail-inner">
-                <div class="hcard__detail" id="detail-instant" aria-hidden="true">
+                <div class="hcard__detail" id="detail-instant" aria-hidden="true" inert>
                   <p>
                     <strong>Your café cup, in 90 seconds.</strong> Skip the grinder and the kettle thermometer: take one heaped spoon, add 90 ml hot water, and finish hot or over cold milk and ice.
                   </p>
@@ -2213,7 +2565,7 @@
 
             <div class="hcard__detail-wrap">
               <div class="hcard__detail-inner">
-                <div class="hcard__detail" id="detail-studio" aria-hidden="true">
+                <div class="hcard__detail" id="detail-studio" aria-hidden="true" inert>
                   <p>
                     <strong>Candles are at the heart of Kameli Studio.</strong> For a slower evening, light a small-batch jar candle: the majority are crafted predominantly with <strong>soy wax and beeswax</strong> and poured primarily into <strong>jars</strong> made to stay in your space long after the burn.
                   </p>
@@ -2277,7 +2629,7 @@
 
             <div class="hcard__detail-wrap">
               <div class="hcard__detail-inner">
-                <div class="hcard__detail" id="detail-b2b" aria-hidden="true">
+                <div class="hcard__detail" id="detail-b2b" aria-hidden="true" inert>
                   <p>
                     <strong>Thoughtful gifting, scaled to your brief.</strong> Build employee kits, client appreciation boxes, festive hampers, hospitality supplies or retail wholesale from Kameli's candles, Instant Coffee and Studio pieces.
                   </p>
@@ -2326,7 +2678,7 @@
             Founded in Greater Noida in December 2024. Today Kameli spans a café opening mid-February 2027, <em>soy &amp; beeswax jar candles, 90-second instant coffee, and corporate gifting &amp; wholesale</em>. One standard runs through every house: make it properly, or leave it off the shelf.
           </p>
 
-          <aside class="houses-strip" aria-label="Direct links to Kameli destinations">
+          <div class="houses-strip" role="group" aria-label="Direct links to Kameli destinations">
             <div class="houses-strip__copy">
               <p>Three houses. One B2B desk.</p>
               <p class="houses-strip__accent">Choose where you're headed.</p>
@@ -2361,7 +2713,7 @@
                 </a>
               </li>
             </ul>
-          </aside>
+          </div>
         </div>
       </section>
 
@@ -2747,8 +3099,8 @@
         };
       }
 
-      var act2Ring = createParticleRing(secondCanvas, function () { return "#D94E0E"; }, 0.35);
-      var act3Particles = createParticleRing(thirdParticleCanvas, function () { return "#FBF7F0"; }, 0.37);
+      var act2Ring = createParticleRing(secondCanvas, function () { return "#b83e06"; }, 0.35);
+      var act3Particles = createParticleRing(thirdParticleCanvas, function () { return "#fefbf6"; }, 0.37);
 
       /* Generative organic crema/bloom torus for Act 3 (pure Canvas 2D — zero broken video assets) */
       var torusRaf = null;
@@ -2784,9 +3136,9 @@
 
         // Soft warm depth halo behind the torus
         var grad = ctx.createRadialGradient(cx, cy, innerR * 0.4, cx, cy, outerR * 1.05);
-        grad.addColorStop(0, "rgba(251, 247, 240, 0)");
-        grad.addColorStop(0.55, "rgba(242, 201, 125, 0.22)");
-        grad.addColorStop(1, "rgba(20, 29, 22, 0.22)");
+        grad.addColorStop(0, "rgba(254, 251, 246, 0)");
+        grad.addColorStop(0.55, "rgba(249, 200, 123, 0.26)");
+        grad.addColorStop(1, "rgba(20, 29, 22, 0.26)");
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(cx, cy, outerR * 1.02, 0, Math.PI * 2);
@@ -2807,14 +3159,14 @@
           var r = midR + Math.sin(phase * 1.5) * (band * 0.25);
           ctx.beginPath();
           ctx.arc(rx, ry, r, 0, Math.PI * 2);
-          ctx.strokeStyle = i % 3 === 0 ? "rgba(242, 201, 125, 0.26)" : "rgba(251, 247, 240, 0.16)";
+          ctx.strokeStyle = i % 3 === 0 ? "rgba(249, 200, 123, 0.32)" : "rgba(254, 251, 246, 0.22)";
           ctx.lineWidth = Math.max(1.5, size * 0.018 * (0.4 + 0.6 * (i / layers)));
           ctx.stroke();
         }
         ctx.restore();
 
         // Crisp subtle outer/inner hairline rims
-        ctx.strokeStyle = "rgba(251, 247, 240, 0.32)";
+        ctx.strokeStyle = "rgba(254, 251, 246, 0.42)";
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
@@ -2856,6 +3208,8 @@
       var touchStartY = null;
 
       function syncActChrome(nextAct) {
+        if (stage) stage.dataset.act = String(nextAct);
+        updateScrolledHeader();
         headerStrip.classList.toggle("is-act2", nextAct === 2 && !unlocked);
         headerStrip.classList.toggle("is-act3", nextAct === 3 && !unlocked);
         if (actRail) {
@@ -3132,16 +3486,28 @@
        * 6. Header state while scrolling
        * ─────────────────────────────────────────────────────────────────────── */
       function updateScrolledHeader() {
+        if (!headerStrip) return;
+        headerStrip.classList.remove("is-scrolled", "is-scrolled-on-accent");
         if (!unlocked) {
-          headerStrip.classList.remove("is-scrolled", "is-scrolled-on-accent");
+          headerStrip.classList.toggle("is-on-main", act !== 2);
+          headerStrip.classList.remove("is-on-dark");
           return;
         }
-        var stageBottom = stage.getBoundingClientRect().bottom;
-        var y = window.scrollY;
-        var overAccent = stageBottom > 68;
-        headerStrip.classList.toggle("is-act3", overAccent);
-        headerStrip.classList.toggle("is-scrolled", y > 24);
-        headerStrip.classList.toggle("is-scrolled-on-accent", y > 24 && overAccent);
+        var probe = 44;
+        var overFooter = false;
+        var overMain = false;
+        var footerEl = document.getElementById("visit");
+        if (footerEl && footerEl.getBoundingClientRect().top <= probe) overFooter = true;
+        if (!overFooter) {
+          var wallEl = document.getElementById("wall-section");
+          var wallRect = wallEl ? wallEl.getBoundingClientRect() : null;
+          if (wallRect && wallRect.top <= probe && wallRect.bottom > probe) overMain = true;
+          var stageRect = stage ? stage.getBoundingClientRect() : null;
+          if (stageRect && stageRect.top <= probe && stageRect.bottom > probe) overMain = true;
+        }
+        headerStrip.classList.toggle("is-on-main", overMain);
+        headerStrip.classList.toggle("is-on-dark", overFooter);
+        headerStrip.classList.toggle("is-act3", overMain);
       }
       window.addEventListener("scroll", updateScrolledHeader, { passive: true });
 
@@ -3216,9 +3582,9 @@
           Math.round(a[1] + (b[1] - a[1]) * t) + "," +
           Math.round(a[2] + (b[2] - a[2]) * t) + ")";
       }
-      var START_RGB = [174, 166, 152];
+      var START_RGB = [76, 86, 76];
       var INK_RGB = [20, 29, 22];
-      var ACCENT_RGB = [178, 60, 8];
+      var ACCENT_RGB = [184, 62, 6];
       var scrubRaf = null;
 
       function updateScrub() {
@@ -3303,7 +3669,7 @@
         var detail = card.querySelector(".hcard__detail");
         if (btn) btn.setAttribute("aria-expanded", expanded ? "true" : "false");
         if (lbl) lbl.textContent = expanded ? "Close" : "Learn more";
-        if (detail) detail.setAttribute("aria-hidden", expanded ? "false" : "true");
+        if (detail) { detail.setAttribute("aria-hidden", expanded ? "false" : "true"); if ("inert" in detail) detail.inert = !expanded; }
         if (expanded && track) {
           setTimeout(function () {
             var cr = card.getBoundingClientRect();
