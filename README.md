@@ -27,17 +27,21 @@ The site is a single self-contained HTML page with no build step, plus the searc
 | `sitemap.xml` | Canonical-only sitemap for `https://kameli.in/`. |
 | `og-image.png` | 1200×630 corporate Open Graph / social preview card. |
 | `404.html` | Branded not-found page with `noindex, follow`. |
+| `public/fonts/` | Self-hosted Clash Grotesk, Epilogue and Mayonice font files plus license texts. |
 | `cloudflare.config.ts` | Declarative Cloudflare Worker config (`kameli-in`) with `kameli.in` and `www.kameli.in` custom domains. |
-| `scripts/build.mjs` | Copies only the five public launch files into `dist/` for Cloudflare deployment. |
-| `tests/site.test.mjs` | Launch regression suite for metadata, structured data, redirects, and assets. |
+| `scripts/build.mjs` | Copies only the public launch files and fonts into `dist/` for Cloudflare deployment. |
+| `scripts/smoke-touch.mjs` | Playwright Pixel 7 touch-emulation smoke test for CSS parsing, layout, mobile nav and FAQ anchor. |
+| `tests/site.test.mjs` | Launch regression suite for metadata, structured data, redirects, CSS integrity, assets and no-release CI guardrails. |
 | `scripts/secret-scan.mjs` | Pre-ship credential scan (report-only filenames, never echoes values). |
+| `.github/workflows/verify.yml` | Read-only CI: installs Chromium and runs the full verify suite on pushes and PRs to `dev` and `master`. |
 
 ## Quickstart
 
 ```bash
 bun install
-bun run preview      # http://127.0.0.1:4321/
-bun run verify       # tests + secret scan
+bunx playwright install chromium   # once per machine for touch smoke
+bun run preview                    # http://127.0.0.1:4321/
+bun run verify                     # tests + secret scan + build + touch smoke
 bun run deploy:dry-run
 ```
 
@@ -70,11 +74,7 @@ The copy follows a reader-first landing-page structure: state what each house of
 
 ### Search Console & Bing Webmaster Tools
 
-After DNS is live, verify the property and submit the sitemap:
-
-1. Add the Google Search Console HTML verification token as `<meta name="google-site-verification" content="…">` and the Bing Webmaster Tools token as `<meta name="msvalidate.01" content="…">` in the `<head>` of `index.html`.
-2. Deploy the change and complete verification in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters).
-3. Submit `https://kameli.in/sitemap.xml` in both tools; Bing can also import the verified property from GSC.
+Verification and sitemap submission are complete: Google Search Console is verified through the Cloudflare DNS TXT record, Bing Webmaster Tools was imported from GSC, and `https://kameli.in/sitemap.xml` is submitted in both tools. If verification ever needs to be redone, use Cloudflare DNS (keeping the apex SPF TXT record intact) or add `<meta name="google-site-verification">` / `<meta name="msvalidate.01">` tags to `index.html`.
 
 ## Deployment
 
@@ -87,15 +87,22 @@ bun run deploy:dry-run
 bun run deploy:cloudflare   # builds dist/ then runs cf deploy ./dist
 ```
 
-`cloudflare.config.ts` deploys the assets-only Worker `kameli-in` with custom domains `kameli.in` and `www.kameli.in`. `scripts/build.mjs` copies only the five public launch files into `dist/` so repository meta files never enter the public asset bucket. The `kameli.in` zone is active in the Kameli Cloudflare account; existing MX, SPF, DKIM and DMARC records are untouched.
+`cloudflare.config.ts` deploys the assets-only Worker `kameli-in` with custom domains `kameli.in` and `www.kameli.in`. `scripts/build.mjs` copies only the public launch files and self-hosted fonts into `dist/` so repository meta files never enter the public asset bucket. The `kameli.in` zone is active in the Kameli Cloudflare account; existing MX, SPF, DKIM and DMARC records are untouched.
 
 ### Backup — GitHub Pages
 
 GitHub Pages publishes the `master` branch root at <https://kameli-hq.github.io/kameli-in/>. It intentionally does not claim a custom domain so the Cloudflare Worker remains the production origin for `kameli.in`.
 
-### Release flow
+### Change flow — no releases
 
-`master` holds production releases, `dev` holds integrated staging work, feature work lands through a PR into `dev`, and releases are cut from `release/vX.Y.Z`, tagged `vX.Y.Z`, merged into `master`, and back-merged into `dev`.
+`kameli.in` is a continuously deployed static site. This repository does **not** create GitHub Releases, version tags, or release packages, and `package.json` intentionally has no version field.
+
+1. Branch from `dev` (for example `fix/…` or `chore/…`) and open a PR into `dev`; the `Verify` workflow runs automatically.
+2. Merge into `dev`, then promote the same commit to `master` (fast-forward or merge); merged head branches auto-delete.
+3. GitHub Pages rebuilds automatically from `master`; deploy Cloudflare with `bun run deploy:cloudflare`.
+4. Rollback uses Cloudflare Worker deployment history or redeploying a previous `master` commit — no tag or release artifact is needed.
+
+`CHANGELOG.md` stays a simple `Unreleased` log; do not cut version headings or GitHub Releases for `kameli.in`.
 
 ## Project structure
 
@@ -108,10 +115,15 @@ GitHub Pages publishes the `master` branch root at <https://kameli-hq.github.io/
 ├── 404.html
 ├── cloudflare.config.ts
 ├── .nojekyll
+├── .github/workflows/verify.yml
+├── public/fonts/
+│   ├── v1/               # Clash Grotesk, Epilogue, Mayonice woff2
+│   └── licenses/
 ├── scripts/
 │   ├── build.mjs
 │   ├── secret-scan.mjs
-│   └── serve.mjs
+│   ├── serve.mjs
+│   └── smoke-touch.mjs
 ├── tests/
 │   └── site.test.mjs
 ├── package.json
@@ -121,7 +133,7 @@ GitHub Pages publishes the `master` branch root at <https://kameli-hq.github.io/
 
 ## Verification evidence
 
-Run `bun run verify` before every release. The suite checks canonical/indexability metadata, title and description limits, social image metadata, JSON-LD graph and FAQ parity, house redirects, brand email separation, `robots.txt`, `sitemap.xml`, OG image dimensions/size, and deploy configuration. `bun run deploy:dry-run` validates the Cloudflare build without changing traffic.
+Run `bun run verify` before every merge/deploy. The suite checks canonical/indexability metadata, title and description limits, social image metadata, JSON-LD graph and FAQ parity, house redirects, brand email separation, CSS brace/media-query integrity, `robots.txt`, `sitemap.xml`, OG image dimensions/size, deploy configuration, CI no-release guardrails, secret scan, and a Playwright Pixel 7 touch-emulation smoke test (CSS rules, fixed header, mobile nav, FAQ jump, no horizontal overflow, zero errors). The same command runs in `.github/workflows/verify.yml` with read-only permissions. `bun run deploy:dry-run` validates the Cloudflare build without changing traffic.
 
 ## Ownership
 

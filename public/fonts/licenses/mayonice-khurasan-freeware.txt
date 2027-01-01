@@ -1,0 +1,24 @@
+Mayonice (Regular) — Khurasan
+==============================
+
+Designer   : Syafrizal, a.k.a. Khurasan (www.khurasanstudio.com)
+Copyright  : (c) 2025 by Khurasan. All rights reserved.
+Version    : 1.000
+Trademark  : Mayonice is a trademark of Khurasan.
+License    : Freeware — free 100% for personal use AND commercial use,
+             per the designer's official release note.
+Donation   : https://www.paypal.me/khurasantype (appreciated, not required)
+Designer contact: khurasantype@gmail.com — https://khurasanstudio.com/license/
+Source     : https://www.fontspace.com/mayonice-font-f135209
+             (listed by the designer, license: Freeware, commercial use allowed)
+Retrieved  : 2026-11-05
+
+Files
+-----
+v1/Mayonice-Regular.woff2 — converted from the released Mayonice.ttf
+(webfont subset conversion only; glyph outlines unchanged).
+
+Notes
+-----
+- Single Regular style, Latin script, 189 glyphs, kerning + standard ligatures.
+- If the designer publishes a updated license, it supersedes this note.

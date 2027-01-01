@@ -119,10 +119,50 @@ describe("Kameli launch assets", () => {
     expect(closes).toBe(opens);
   });
 
+  test("CI runs touch smoke and never publishes releases", () => {
+    const workflow = read(".github/workflows/verify.yml");
+    expect(workflow).toContain("pull_request");
+    expect(workflow).toContain("playwright install");
+    expect(workflow).toContain("bun run verify");
+    expect(workflow).toContain("contents: read");
+    expect(workflow.toLowerCase()).not.toContain("gh release");
+    expect(workflow).not.toMatch(/tags:/);
+    expect(workflow).not.toMatch(/release:/);
+  });
+
+  test("no release versioning is declared", () => {
+    const pkg = JSON.parse(read("package.json"));
+    expect(pkg.version).toBeUndefined();
+    const changelog = read("CHANGELOG.md");
+    expect(changelog).not.toMatch(/## \[1\.0\.0\]/);
+    expect(changelog).toContain("## Unreleased");
+  });
+
+  test("self-hosted brand fonts resolve inside the deployed site", () => {
+    expect(html).not.toContain("../public/fonts/v1/");
+    const fonts = [
+      "public/fonts/v1/ClashGrotesk-Regular.woff2",
+      "public/fonts/v1/ClashGrotesk-Bold.woff2",
+      "public/fonts/v1/Epilogue-latin-variable.woff2",
+      "public/fonts/v1/Mayonice-Regular.woff2",
+    ];
+    for (const font of fonts) {
+      expect(html).toContain(font);
+      expect(fs.existsSync(path.join(root, font))).toBe(true);
+    }
+  });
+
   test("deployment and 404 assets exist", () => {
     expect(read("cloudflare.config.ts")).toContain('domains: ["kameli.in", "www.kameli.in"]');
     const build = read("scripts/build.mjs");
-    for (const file of ["index.html", "robots.txt", "sitemap.xml", "og-image.png", "404.html"]) {
+    for (const file of [
+      "index.html",
+      "robots.txt",
+      "sitemap.xml",
+      "og-image.png",
+      "404.html",
+      "public/fonts/v1/ClashGrotesk-Bold.woff2",
+    ]) {
       expect(build).toContain(file);
     }
     expect(read("404.html")).toContain("noindex, follow");
