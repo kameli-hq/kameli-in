@@ -40,7 +40,7 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 const failures = [];
 const reports = [];
 
-async function audit(label, contextOptions, afterLoad) {
+async function audit(label, contextOptions, afterLoad, pagePath = "/zest.html") {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
   const errors = [];
@@ -48,7 +48,7 @@ async function audit(label, contextOptions, afterLoad) {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await page.goto(`http://127.0.0.1:${server.port}/zest.html?skipIntro=1`, { waitUntil: "domcontentloaded" });
+  await page.goto(`http://127.0.0.1:${server.port}${pagePath}?skipIntro=1`, { waitUntil: "domcontentloaded" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 
@@ -68,7 +68,11 @@ async function audit(label, contextOptions, afterLoad) {
   if (!state.bodyBg.includes("0.53283") || !state.bodyBg.includes("0.167")) failures.push(`${label}: body bg is ${state.bodyBg}, expected main #b83e06 OKLCH 0.53283 0.1670 39.20`);
   if (state.headerPosition !== "fixed") failures.push(`${label}: header position is ${state.headerPosition}`);
   if (state.scrollWidth !== state.clientWidth) failures.push(`${label}: horizontal overflow ${state.scrollWidth} > ${state.clientWidth}`);
-  if (state.robots !== "noindex, nofollow") failures.push(`${label}: robots meta is ${state.robots}`);
+  if (pagePath === "/index.html") {
+    if (!String(state.robots).startsWith("index, follow")) failures.push(`${label}: robots meta is ${state.robots}`);
+  } else if (state.robots !== "noindex, nofollow") {
+    failures.push(`${label}: robots meta is ${state.robots}`);
+  }
   if (!state.fontStatus.includes("Clash Grotesk:400")) failures.push(`${label}: self-hosted display font did not load`);
 
   await page.evaluate(axeSource);
@@ -95,16 +99,19 @@ async function audit(label, contextOptions, afterLoad) {
   await context.close();
 }
 
+const mobileAfterLoad = async (page) => {
+  await page.click("#nav-toggle");
+  await page.waitForTimeout(200);
+  return await page.evaluate(() => ({
+    navOpen: document.getElementById("top-nav").classList.contains("is-open"),
+    links: [...document.querySelectorAll("#nav-links a")].filter((a) => a.offsetParent !== null).length,
+  }));
+};
 try {
-  await audit("desktop", { viewport: { width: 1440, height: 900 } });
-  await audit("mobile-touch", { ...devices["Pixel 7"] }, async (page) => {
-    await page.click("#nav-toggle");
-    await page.waitForTimeout(200);
-    return await page.evaluate(() => ({
-      navOpen: document.getElementById("top-nav").classList.contains("is-open"),
-      links: [...document.querySelectorAll("#nav-links a")].filter((a) => a.offsetParent !== null).length,
-    }));
-  });
+  await audit("desktop-index", { viewport: { width: 1440, height: 900 } }, undefined, "/index.html");
+  await audit("mobile-touch-index", { ...devices["Pixel 7"] }, mobileAfterLoad, "/index.html");
+  await audit("desktop-preview", { viewport: { width: 1440, height: 900 } }, undefined, "/zest.html");
+  await audit("mobile-touch-preview", { ...devices["Pixel 7"] }, mobileAfterLoad, "/zest.html");
 } finally {
   await browser.close();
   server.stop(true);
@@ -116,5 +123,5 @@ if (failures.length) {
   console.error(JSON.stringify(reports, null, 2));
   process.exit(1);
 }
-console.log("Zest accessibility smoke passed (desktop + Pixel 7 touch, axe-core WCAG 2.2 AA).");
+console.log("Zest accessibility smoke passed (production index + preview, desktop + Pixel 7 touch, axe-core WCAG 2.2 AA).");
 console.log(JSON.stringify(reports, null, 2));

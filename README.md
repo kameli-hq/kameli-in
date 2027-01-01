@@ -22,17 +22,17 @@ The site is a single self-contained HTML page with no build step, plus the searc
 
 | Asset | Purpose |
 | :--- | :--- |
-| `index.html` | Single-page corporate identity site: kinetic intro, house manifesto, horizontal house showcase, brand story, visible FAQ, footer and redirect wiring. |
+| `index.html` | Production single-page corporate identity site in the accessible Main Zest OKLCH theme: kinetic intro, house manifesto, horizontal house showcase, brand story, visible FAQ, footer and redirect wiring. |
 | `robots.txt` | Default-allow crawl policy with sitemap pointer for search and AI answer-engine crawlers. |
 | `sitemap.xml` | Canonical-only sitemap for `https://kameli.in/`. |
 | `og-image.png` | 1200×630 corporate Open Graph / social preview card. |
 | `404.html` | Branded not-found page with `noindex, follow`. |
-| `zest.html` | Noindex preview of the accessible Zest-first theme variation (orange-led palette anchored on `--zest`). |
+| `zest.html` | Noindex preview mirror of the production Zest theme kept at `/zest` for comparison. |
 | `public/fonts/` | Self-hosted Clash Grotesk, Epilogue and Mayonice font files plus license texts. |
 | `cloudflare.config.ts` | Declarative Cloudflare Worker config (`kameli-in`) with `kameli.in` and `www.kameli.in` custom domains. |
 | `scripts/build.mjs` | Copies only the public launch files and fonts into `dist/` for Cloudflare deployment. |
 | `scripts/smoke-touch.mjs` | Playwright Pixel 7 touch-emulation smoke test for CSS parsing, layout, mobile nav and FAQ anchor. |
-| `scripts/smoke-zest.mjs` | Playwright + axe-core WCAG 2.2 AA accessibility smoke for `zest.html` on desktop and Pixel 7 touch. |
+| `scripts/smoke-zest.mjs` | Playwright + axe-core WCAG 2.2 AA accessibility smoke for production `index.html` and the noindex `zest.html` preview on desktop and Pixel 7 touch. |
 | `tests/site.test.mjs` | Launch regression suite for metadata, structured data, redirects, CSS integrity, assets and no-release CI guardrails. |
 | `scripts/secret-scan.mjs` | Pre-ship credential scan (report-only filenames, never echoes values). |
 | `.github/workflows/verify.yml` | Read-only CI: installs Chromium and runs the full verify suite on pushes and PRs to `dev` and `master`. |
@@ -97,11 +97,11 @@ bun run deploy:cloudflare   # builds dist/ then runs cf deploy ./dist
 
 GitHub Pages publishes the `master` branch root at <https://kameli-hq.github.io/kameli-in/>. It intentionally does not claim a custom domain so the Cloudflare Worker remains the production origin for `kameli.in`.
 
-### Theme variation — Main Zest OKLCH
+### Production theme — Main Zest OKLCH
 
-`zest.html` is the accessible variation preview at <https://kameli.in/zest> (noindex). Its palette is authored in **OKLCH** and locked to the main page background and accent: **`--color-zest-main: oklch(53.283% 0.1670 39.20)`** (`#b83e06`, the main page `--accent-deep`), with **`--color-zest-accent-text: oklch(52.032% 0.1624 39.03)`** (`#b23c08`, the main page AA accent text on sand) and **`--color-sand: oklch(91.726% 0.0133 82.40)`** (`#e8e3da`, the main page `--bg`). Supporting tokens are Linen (`#f4f0e8`), Ink Deep (`#101411`), Zest On Dark (`#ff6b2b`), Zest 600/500/400/300/200, Honey 400/200, Cream, Paper, Ink, Ink 600 and Line; green/emerald/mint tones are not used. Section surfaces: stage acts move main `#b83e06` → sand `#e8e3da` (orange accent headline, torus, dots and header) → main `#b83e06` (visible iris transition, no dark third act), then House, Ventures and About all use sand `#e8e3da`, FAQ uses light Honey 200, Wall uses main `#b83e06` and the footer uses Ink. The Ventures section copies the main kameli.in section palette: sand surface, Ink Deep dark cards with `#ff6b2b` orange accents and honey dots, Linen light cards with main-orange art and accents. About uses the sand surface with orange eyebrow, emphasized statement, seal numbers and house-note accent. On the main canvas, Paper text is used at 5.45:1 (AA normal text); buttons and hovers use Paper/Ink or Ink/Paper combinations, and accent display/emphasis uses main `#b83e06`.
+`index.html` is the production page at <https://kameli.in/> using the accessible Main Zest theme; `zest.html` is kept as a noindex preview mirror at <https://kameli.in/zest>. The palette is authored in **OKLCH** and locked to the main page background and accent: **`--color-zest-main: oklch(53.283% 0.1670 39.20)`** (`#b83e06`, the main page `--accent-deep`), with **`--color-zest-accent-text: oklch(52.032% 0.1624 39.03)`** (`#b23c08`, the main page AA accent text on sand) and **`--color-sand: oklch(91.726% 0.0133 82.40)`** (`#e8e3da`, the main page `--bg`). Supporting tokens are Linen (`#f4f0e8`), Ink Deep (`#101411`), Zest On Dark (`#ff6b2b`), Zest 600/500/400/300/200, Honey 400/200, Cream, Paper, Ink, Ink 600 and Line; green/emerald/mint tones are not used. Section surfaces: stage acts move main `#b83e06` → sand `#e8e3da` (orange accent headline, torus, dots and header) → main `#b83e06` (visible iris transition, no dark third act), then House, Ventures and About all use sand `#e8e3da`, FAQ uses light Honey 200, Wall uses main `#b83e06` and the footer uses Ink. The Ventures section copies the main kameli.in section palette: sand surface, Ink Deep dark cards with `#ff6b2b` orange accents and honey dots, Linen light cards with main-orange art and accents. About uses the sand surface with orange eyebrow, emphasized statement, seal numbers and house-note accent. On the main canvas, Paper text is used at 5.45:1 (AA normal text); buttons and hovers use Paper/Ink or Ink/Paper combinations, and accent display/emphasis uses main `#b83e06`.
 
-The header has no background or blur; the **whole header (logo + navigation + menu button)** morphs as one color against the section underneath: Paper on the main `#b83e06` canvas and the Ink footer, orange accent-text `#b23c08` on the Act 2 sand slide, and Ink on light continuation surfaces. Accessibility in the variation includes `inert` collapsed details, a non-landmark house group, dual visible focus rings, 24px+ standalone targets, reduced-motion support, and automated axe-core WCAG 2.2 AA checks on desktop and touch via `bun run verify`.
+The header has no background or blur; the **whole header (logo + navigation + menu button)** morphs as one color against the section underneath: Paper on the main `#b83e06` canvas and the Ink footer, orange accent-text `#b23c08` on the Act 2 sand slide, and Ink on light continuation surfaces. Accessibility includes `inert` collapsed details, a non-landmark house group, dual visible focus rings, 24px+ standalone targets, reduced-motion support, and automated axe-core WCAG 2.2 AA checks on production and preview pages on desktop and touch via `bun run verify`.
 
 ### Change flow — no releases
 
@@ -143,7 +143,7 @@ The header has no background or blur; the **whole header (logo + navigation + me
 
 ## Verification evidence
 
-Run `bun run verify` before every merge/deploy. The suite checks canonical/indexability metadata, title and description limits, social image metadata, JSON-LD graph and FAQ parity, house redirects, brand email separation, CSS brace/media-query integrity, `robots.txt`, `sitemap.xml`, OG image dimensions/size, deploy configuration, CI no-release guardrails, secret scan, Playwright Pixel 7 touch-emulation smoke (CSS rules, fixed header, mobile nav, FAQ jump, no horizontal overflow, zero errors), and an axe-core WCAG 2.2 AA accessibility smoke of the Zest variation on desktop and touch. The same command runs in `.github/workflows/verify.yml` with read-only permissions. `bun run deploy:dry-run` validates the Cloudflare build without changing traffic.
+Run `bun run verify` before every merge/deploy. The suite checks canonical/indexability metadata, title and description limits, social image metadata, JSON-LD graph and FAQ parity, house redirects, brand email separation, CSS brace/media-query integrity, `robots.txt`, `sitemap.xml`, OG image dimensions/size, deploy configuration, CI no-release guardrails, secret scan, Playwright Pixel 7 touch-emulation smoke (CSS rules, fixed header, mobile nav, FAQ jump, no horizontal overflow, zero errors), and an axe-core WCAG 2.2 AA accessibility smoke of production `index.html` and the noindex `zest.html` preview on desktop and touch. The same command runs in `.github/workflows/verify.yml` with read-only permissions. `bun run deploy:dry-run` validates the Cloudflare build without changing traffic.
 
 ## Ownership
 

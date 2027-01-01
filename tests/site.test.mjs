@@ -119,6 +119,49 @@ describe("Kameli launch assets", () => {
     expect(closes).toBe(opens);
   });
 
+  test("production index.html uses the accessible Main Zest OKLCH theme", () => {
+    for (const token of [
+      "--color-zest-main: oklch(53.283% 0.1670 39.20)",
+      "--color-zest-accent-text: oklch(52.032% 0.1624 39.03)",
+      "--color-sand: oklch(91.726% 0.0133 82.40)",
+      "--color-linen: oklch(95.603% 0.0115 84.58)",
+      "--color-ink-deep: oklch(18.569% 0.0087 153.06)",
+      "--color-zest-on-dark: oklch(70.378% 0.1948 41.08)",
+      "--color-honey-200: oklch(93.024% 0.0551 81.32)",
+      "--accent: var(--color-zest-main);",
+      "--accent-text: var(--color-zest-accent-text);",
+      "Stage: Act 1 main #b83e06 -> Act 2 sand #e8e3da -> Act 3 main iris over sand",
+    ]) {
+      expect(html).toContain(token);
+    }
+    for (const surface of [
+      "#house.statement-section {\n      background: var(--color-sand);",
+      "#ventures.ventures-section {\n      background: var(--color-sand);",
+      "#about.statement-section {\n      background: var(--color-sand);",
+      "#faq.faq-section {\n      background: var(--color-honey-200);",
+    ]) {
+      expect(html).toContain(surface);
+    }
+    expect(html).toContain("--bg-card-dark: var(--color-ink-deep);");
+    expect(html).toContain("--bg-card-light: var(--color-linen);");
+    expect(html).toContain("--accent-on-dark: var(--color-zest-on-dark);");
+    expect(html).toContain(".header-strip.is-act2 {\n      color: var(--color-zest-accent-text);");
+    expect(html).toContain(".header-strip.is-on-main,");
+    expect(html).toContain(".header-strip.is-on-dark {");
+    expect(html).toContain("background: transparent;");
+    expect(html).toContain('aria-hidden="true" inert');
+    expect(html).toContain('role="group" aria-label="Direct links to Kameli destinations"');
+    for (const oldHex of ["#8F2F04", "#24130B", "#F6E7D8", "#FFB27A", "#115531", "#217B4F", "#2A9D67", "#CCEEDA"]) {
+      expect(html.toUpperCase()).not.toContain(oldHex.toUpperCase());
+    }
+    expect(html.toLowerCase()).not.toContain("emerald");
+    expect(html.toLowerCase()).not.toContain("mint");
+    expect(html.toLowerCase()).not.toContain("17, 85, 49");
+    expect(html.toLowerCase()).not.toContain("#d95f19");
+    expect(html.toLowerCase()).not.toContain("#d94e0e");
+    expect(html).not.toContain("217, 95, 25");
+  });
+
   test("zest variation is a noindex accessible preview with OKLCH palette and varied surfaces", () => {
     const zest = read("zest.html");
     expect(zest).toContain('name="robots" content="noindex, nofollow"');
