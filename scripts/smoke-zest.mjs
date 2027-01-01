@@ -5,8 +5,8 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dir, "..");
 const dist = path.join(root, "dist");
-if (!fs.existsSync(path.join(dist, "zest.html"))) {
-  console.error("Zest smoke failed: dist/zest.html missing. Run `bun run build` first.");
+if (!fs.existsSync(path.join(dist, "index.html"))) {
+  console.error("Accessibility smoke failed: dist/index.html missing. Run `bun run build` first.");
   process.exit(1);
 }
 const axeSource = fs.readFileSync(path.join(root, "node_modules/axe-core/axe.min.js"), "utf8");
@@ -40,7 +40,7 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 const failures = [];
 const reports = [];
 
-async function audit(label, contextOptions, afterLoad, pagePath = "/zest.html") {
+async function audit(label, contextOptions, afterLoad) {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
   const errors = [];
@@ -48,7 +48,7 @@ async function audit(label, contextOptions, afterLoad, pagePath = "/zest.html") 
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await page.goto(`http://127.0.0.1:${server.port}${pagePath}?skipIntro=1`, { waitUntil: "domcontentloaded" });
+  await page.goto(`http://127.0.0.1:${server.port}/index.html?skipIntro=1`, { waitUntil: "domcontentloaded" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 
@@ -68,11 +68,7 @@ async function audit(label, contextOptions, afterLoad, pagePath = "/zest.html") 
   if (!state.bodyBg.includes("0.53283") || !state.bodyBg.includes("0.167")) failures.push(`${label}: body bg is ${state.bodyBg}, expected main #b83e06 OKLCH 0.53283 0.1670 39.20`);
   if (state.headerPosition !== "fixed") failures.push(`${label}: header position is ${state.headerPosition}`);
   if (state.scrollWidth !== state.clientWidth) failures.push(`${label}: horizontal overflow ${state.scrollWidth} > ${state.clientWidth}`);
-  if (pagePath === "/index.html") {
-    if (!String(state.robots).startsWith("index, follow")) failures.push(`${label}: robots meta is ${state.robots}`);
-  } else if (state.robots !== "noindex, nofollow") {
-    failures.push(`${label}: robots meta is ${state.robots}`);
-  }
+  if (!String(state.robots).startsWith("index, follow")) failures.push(`${label}: robots meta is ${state.robots}`);
   if (!state.fontStatus.includes("Clash Grotesk:400")) failures.push(`${label}: self-hosted display font did not load`);
 
   await page.evaluate(axeSource);
@@ -108,10 +104,8 @@ const mobileAfterLoad = async (page) => {
   }));
 };
 try {
-  await audit("desktop-index", { viewport: { width: 1440, height: 900 } }, undefined, "/index.html");
-  await audit("mobile-touch-index", { ...devices["Pixel 7"] }, mobileAfterLoad, "/index.html");
-  await audit("desktop-preview", { viewport: { width: 1440, height: 900 } }, undefined, "/zest.html");
-  await audit("mobile-touch-preview", { ...devices["Pixel 7"] }, mobileAfterLoad, "/zest.html");
+  await audit("desktop", { viewport: { width: 1440, height: 900 } });
+  await audit("mobile-touch", { ...devices["Pixel 7"] }, mobileAfterLoad);
 } finally {
   await browser.close();
   server.stop(true);
@@ -123,5 +117,5 @@ if (failures.length) {
   console.error(JSON.stringify(reports, null, 2));
   process.exit(1);
 }
-console.log("Zest accessibility smoke passed (production index + preview, desktop + Pixel 7 touch, axe-core WCAG 2.2 AA).");
+console.log("Accessibility smoke passed (production index, desktop + Pixel 7 touch, axe-core WCAG 2.2 AA).");
 console.log(JSON.stringify(reports, null, 2));
