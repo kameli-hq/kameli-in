@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Zest 600 accessible theme variation of index.html — preview at /zest (noindex). Palette tokens are authored in OKLCH. -->
+<!-- Accessible theme variation of index.html — preview at /zest (noindex). Main canvas matches the main-page --accent-deep (#b83e06), authored in OKLCH. -->
 <!--
   KAMELI — Corporate Identity Single Page
   Repository: https://github.com/kameli-hq/kameli-in
@@ -10,9 +10,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="oklch(62.952% 0.1704 44.83)">
+  <meta name="theme-color" content="oklch(53.283% 0.1670 39.20)">
   <meta name="robots" content="noindex, nofollow">
-  <title>KAMELI — Zest 600 Theme Variation</title>
+  <title>KAMELI — Main Zest Theme Variation</title>
   <link rel="canonical" href="https://kameli.in/zest">
   <meta
     name="description"
@@ -43,7 +43,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d95f19'/%3E%3Cg fill='none' stroke='%23fcf6e9' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.5 6V26'/%3E%3Cpath d='M11.5 18.6 20.4 12.6'/%3E%3Cpath d='M16.2 16.2 22.6 26'/%3E%3C/g%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b83e06'/%3E%3Cg fill='none' stroke='%23fcf6e9' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.5 6V26'/%3E%3Cpath d='M11.5 18.6 20.4 12.6'/%3E%3Cpath d='M16.2 16.2 22.6 26'/%3E%3C/g%3E%3C/svg%3E"
   >
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,7 +253,8 @@
 
     :root {
       /* ── Zest 600 palette (OKLCH theme tokens) ─────────────────────────── */
-      --color-zest-600: oklch(62.952% 0.1704 44.83);   /* #d95f19 — main theme */
+      --color-zest-main: oklch(53.283% 0.1670 39.20);  /* #b83e06 — main-page --accent-deep canvas */
+      --color-zest-600: oklch(62.952% 0.1704 44.83);   /* #d95f19 — supporting Zest accent */
       --color-zest-500: oklch(73.540% 0.1647 55.29);   /* #f6892d */
       --color-zest-400: oklch(82.017% 0.1203 62.04);   /* #fcb26f */
       --color-zest-300: oklch(89.983% 0.0706 71.57);   /* #fcd7ab */
@@ -267,7 +268,7 @@
       --color-line: oklch(88.066% 0.0189 110.10);      /* #d8d9cb */
 
       /* Kameli "Bloom, Printed" meets kinetic Swiss poster system */
-      --bg: var(--color-zest-600);
+      --bg: var(--color-zest-main);
       --bg-card-light: var(--color-paper);
       --bg-card-dark: var(--color-ink);
       --ink: var(--color-ink);
@@ -1909,10 +1910,10 @@
       .footer-nav__sep { display: none; }
     }
       /* ─────────────────────────────────────────────────────────────────────────
-     * ZEST 600 THEME — OKLCH palette, varied section surfaces, accessible AA
-     * Main theme: --color-zest-600 (oklch(62.952% 0.1704 44.83) / #d95f19)
-     *   Ink on Zest 600 = 4.60:1 AA for normal text.
-     *   Zest 600 is reserved for large text/decor on light surfaces.
+     * KAMELI MAIN ZEST THEME — OKLCH palette, varied section surfaces, AA
+     * Main canvas: --color-zest-main (oklch(53.283% 0.1670 39.20) / #b83e06)
+     *   Matches the main page's --accent-deep. Paper on main = 5.45:1 AA.
+     * Supporting palette: Zest 600→200, Honey, Cream, Paper, Ink, Ink 600, Line.
      * ───────────────────────────────────────────────────────────────────────── */
     :root {
       --ease-iris: cubic-bezier(0.65, 0, 0.35, 1);
@@ -1935,8 +1936,9 @@
       outline-color: var(--color-ink);
       box-shadow: 0 0 0 4px var(--color-paper);
     }
+    .header-strip.is-on-main :focus-visible,
     .header-strip.is-on-dark :focus-visible {
-      outline-color: var(--color-cream);
+      outline-color: var(--color-paper);
       box-shadow: 0 0 0 4px var(--color-ink);
     }
 
@@ -1949,7 +1951,7 @@
       outline-offset: 3px;
     }
 
-    /* Header: always transparent — logo and nav tones morph with the section underneath. */
+    /* Header: transparent, whole header (logo + menu) morphs as one color. */
     .header-strip,
     .header-strip.is-act2,
     .header-strip.is-act3 {
@@ -1964,24 +1966,17 @@
       border-bottom-color: transparent;
       color: var(--color-ink);
     }
+    .header-strip.is-on-main,
     .header-strip.is-on-dark {
-      color: var(--color-cream);
-    }
-    .brand-mark {
-      color: var(--color-ink);
-    }
-    .header-strip.is-on-zest .brand-mark {
       color: var(--color-paper);
     }
-    .header-strip.is-on-dark .brand-mark {
-      color: var(--color-cream);
+    .brand-mark {
+      color: inherit;
     }
     .hdr-letter.is-hot {
       fill: var(--color-zest-600);
     }
-    .header-strip.is-on-zest .hdr-letter.is-hot {
-      fill: var(--color-ink);
-    }
+    .header-strip.is-on-main .hdr-letter.is-hot,
     .header-strip.is-on-dark .hdr-letter.is-hot {
       fill: var(--color-honey-400);
     }
@@ -1994,61 +1989,77 @@
       }
     }
 
-    /* Stage: Act 1 Zest 600 -> Act 2 Zest 200 -> Act 3 Zest 600 iris over Zest 200. */
+    /* Stage: Act 1 main #b83e06 -> Act 2 Zest 200 -> Act 3 main iris over Zest 200. */
     .stage {
-      background: var(--color-zest-600);
-      color: var(--color-ink);
+      background: var(--color-zest-main);
+      color: var(--color-paper);
       transition: background-color 0.55s var(--ease-out-flow), color 0.35s var(--ease-out-flow);
     }
-    .stage[data-act="2"],
+    .stage[data-act="2"] {
+      background: var(--color-zest-200);
+      color: var(--color-ink);
+    }
     .stage[data-act="3"] {
       background: var(--color-zest-200);
     }
     html.intro-scrollable .stage {
-      background: var(--color-zest-600);
+      background: var(--color-zest-main);
     }
     .third-act-red {
-      background: var(--color-zest-600);
+      background: var(--color-zest-main);
     }
 
     .hero-hl {
-      color: var(--color-ink);
+      color: var(--color-paper);
     }
     .hero-hl.is-second,
-    .hero-hl.is-second .hl-char {
+    .hero-hl.is-second .hl-char,
+    .stage[data-act="2"] .hero-hl,
+    .stage[data-act="2"] .hero-hl .hl-char {
       color: var(--color-ink);
     }
     .third-act-hl,
     .third-act-hl .hl-char {
-      color: var(--color-ink);
+      color: var(--color-paper);
     }
 
     .stage-foot,
     .stage-foot__meta,
     .skip-intro-link {
-      color: var(--color-ink);
+      color: var(--color-paper);
     }
     .skip-intro-link:hover {
+      color: var(--color-paper);
+      border-bottom-color: var(--color-paper);
+    }
+    .stage-foot__cue,
+    .stage-foot__cue--on-accent {
+      color: var(--color-paper);
+      border-color: var(--color-paper);
+    }
+    .stage-foot__cue:hover,
+    .stage-foot__cue--on-accent:hover {
+      background: var(--color-paper);
+      border-color: var(--color-paper);
+      color: var(--color-zest-main);
+    }
+    .stage[data-act="2"] .stage-foot,
+    .stage[data-act="2"] .stage-foot__meta,
+    .stage[data-act="2"] .skip-intro-link {
+      color: var(--color-ink);
+    }
+    .stage[data-act="2"] .skip-intro-link:hover {
       color: var(--color-ink);
       border-bottom-color: var(--color-ink);
     }
-    .stage-foot__cue {
+    .stage[data-act="2"] .stage-foot__cue {
       color: var(--color-ink);
       border-color: var(--color-ink);
     }
-    .stage-foot__cue--on-accent {
-      color: var(--color-ink);
-      border-color: var(--color-ink);
-    }
-    .stage-foot__cue:hover {
+    .stage[data-act="2"] .stage-foot__cue:hover {
       background: var(--color-ink);
       border-color: var(--color-ink);
-      color: var(--color-cream);
-    }
-    .stage-foot__cue--on-accent:hover {
-      background: var(--color-cream);
-      border-color: var(--color-cream);
-      color: var(--color-ink);
+      color: var(--color-paper);
     }
 
     .sound-btn,
@@ -2065,18 +2076,25 @@
     }
 
     .act-rail__dot::before {
-      border-color: var(--color-ink);
+      border-color: var(--color-paper);
     }
     .act-rail__dot[aria-current="step"]::before,
     .act-rail.is-on-accent .act-rail__dot[aria-current="step"]::before {
+      background: var(--color-paper);
+      border-color: var(--color-paper);
+    }
+    .act-rail.is-on-accent .act-rail__dot::before {
+      border-color: var(--color-paper);
+    }
+    .stage[data-act="2"] .act-rail__dot::before {
+      border-color: var(--color-ink);
+    }
+    .stage[data-act="2"] .act-rail__dot[aria-current="step"]::before {
       background: var(--color-ink);
       border-color: var(--color-ink);
     }
-    .act-rail.is-on-accent .act-rail__dot::before {
-      border-color: var(--color-ink);
-    }
 
-    /* Varied continuation surfaces: Cream -> Zest 300 -> Honey 200 -> Paper -> Zest 600 -> Ink. */
+    /* Varied continuation surfaces: Cream -> Zest 300 -> Honey 200 -> Paper -> Main Zest -> Ink. */
     .continuation {
       background: var(--color-cream);
     }
@@ -2097,7 +2115,7 @@
       border-top: 1px solid var(--color-line);
     }
     #wall-section.wall-section {
-      background: var(--color-zest-600);
+      background: var(--color-zest-main);
       border-top: 1px solid color-mix(in oklch, var(--color-ink) 22%, transparent);
       border-bottom: 1px solid var(--color-ink);
     }
@@ -3455,25 +3473,25 @@
         if (!headerStrip) return;
         headerStrip.classList.remove("is-scrolled", "is-scrolled-on-accent");
         if (!unlocked) {
-          headerStrip.classList.toggle("is-on-zest", act !== 2);
+          headerStrip.classList.toggle("is-on-main", act !== 2);
           headerStrip.classList.remove("is-on-dark");
           return;
         }
         var probe = 44;
         var overFooter = false;
-        var overZest = false;
+        var overMain = false;
         var footerEl = document.getElementById("visit");
         if (footerEl && footerEl.getBoundingClientRect().top <= probe) overFooter = true;
         if (!overFooter) {
           var wallEl = document.getElementById("wall-section");
           var wallRect = wallEl ? wallEl.getBoundingClientRect() : null;
-          if (wallRect && wallRect.top <= probe && wallRect.bottom > probe) overZest = true;
+          if (wallRect && wallRect.top <= probe && wallRect.bottom > probe) overMain = true;
           var stageRect = stage ? stage.getBoundingClientRect() : null;
-          if (stageRect && stageRect.top <= probe && stageRect.bottom > probe) overZest = true;
+          if (stageRect && stageRect.top <= probe && stageRect.bottom > probe) overMain = true;
         }
-        headerStrip.classList.toggle("is-on-zest", overZest);
+        headerStrip.classList.toggle("is-on-main", overMain);
         headerStrip.classList.toggle("is-on-dark", overFooter);
-        headerStrip.classList.toggle("is-act3", overZest);
+        headerStrip.classList.toggle("is-act3", overMain);
       }
       window.addEventListener("scroll", updateScrolledHeader, { passive: true });
 
