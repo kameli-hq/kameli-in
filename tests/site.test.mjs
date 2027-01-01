@@ -122,7 +122,7 @@ describe("Kameli launch assets", () => {
   test("zest variation is a noindex accessible preview with inert collapsed details", () => {
     const zest = read("zest.html");
     expect(zest).toContain('name="robots" content="noindex, nofollow"');
-    expect(zest).toContain('rel="canonical" href="https://kameli.in/zest.html"');
+    expect(zest).toContain('rel="canonical" href="https://kameli.in/zest"');
     expect(zest).toContain("--zest: #D94E0E");
     expect(zest).toContain("--zest-canvas: #B83E06");
     expect(zest).toContain('aria-hidden="true" inert');
