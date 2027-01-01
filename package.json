@@ -17,6 +17,6 @@
   },
   "devDependencies": {
     "cf": "^1.4.0",
-    "playwright": "1.60.0"
+    "playwright": "1.66.1"
   }
 }
