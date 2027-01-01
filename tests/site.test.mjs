@@ -1,0 +1,87 @@
+import { describe, expect, test } from "bun:test";
+import fs from "node:fs";
+import path from "node:path";
+
+const root = path.resolve(import.meta.dir, "..");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+const decode = (text) => text.replace(/&amp;/g, "&").replace(/&mdash;/g, "—");
+
+const html = read("index.html");
+
+describe("Kameli launch assets", () => {
+  test("index.html is indexable, self-canonical, and has exactly one H1", () => {
+    expect(html).toContain('<link rel="canonical" href="https://kameli.in/">');
+    expect(html).toContain('name="robots" content="index, follow, max-image-preview:large');
+    expect(html.toLowerCase()).not.toContain("noindex");
+    expect((html.match(/<h1\b/g) || []).length).toBe(1);
+    expect(html).toContain('<html lang="en-IN">');
+  });
+
+  test("title, description, and social preview metadata are within limits", () => {
+    const title = decode((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "");
+    expect(title.length).toBeGreaterThan(0);
+    expect(title.length).toBeLessThanOrEqual(60);
+    const descMatch = html.match(/<meta[\s\S]*?name="description"[\s\S]*?content="([\s\S]*?)"[\s\S]*?>/i);
+    const desc = decode(descMatch?.[1] || "");
+    expect(desc.length).toBeGreaterThan(70);
+    expect(desc.length).toBeLessThanOrEqual(155);
+    expect(html).toContain('property="og:image" content="https://kameli.in/og-image.png"');
+    expect(html).toContain('property="og:image:width" content="1200"');
+    expect(html).toContain('property="og:image:height" content="630"');
+    expect(html).toContain('name="twitter:card" content="summary_large_image"');
+    expect(html).toContain('name="twitter:image" content="https://kameli.in/og-image.png"');
+  });
+
+  test("JSON-LD parses and FAQ schema matches the visible questions and answers", () => {
+    const raw = (html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
+    const graph = JSON.parse(raw)["@graph"];
+    expect(graph.map((node) => node["@type"])).toEqual(["Organization", "WebSite", "WebPage", "ItemList", "FAQPage"]);
+    const faq = graph.find((node) => node["@type"] === "FAQPage");
+    const visibleQ = [...html.matchAll(/<h3 class="faq-question">([\s\S]*?)<\/h3>/g)].map((m) => decode(m[1].trim()));
+    const visibleA = [...html.matchAll(/<p class="faq-answer">([\s\S]*?)<\/p>/g)].map((m) =>
+      decode(m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()),
+    );
+    expect(faq.mainEntity.length).toBe(5);
+    faq.mainEntity.forEach((item, index) => {
+      expect(item.name).toBe(visibleQ[index]);
+      expect(item.acceptedAnswer.text).toBe(visibleA[index]);
+    });
+  });
+
+  test("house redirects, brand email, and social channels are wired", () => {
+    expect(html).toContain('https://kamelicafe.com/');
+    expect(html).toContain('https://kamelicafe.com/shop/instant-coffee/');
+    expect(html).toContain('https://kamelicafe.com/studio/');
+    expect(html).toContain('mailto:hello@kameli.in');
+    expect(html).not.toContain("hello@kamelicafe.com");
+    expect(html).toContain("https://www.youtube.com/@kamelicafe");
+    expect(html).toContain("soy wax and beeswax");
+  });
+
+  test("robots.txt and sitemap.xml are launch-ready", () => {
+    const robots = read("robots.txt");
+    expect(robots).toContain("User-agent: *");
+    expect(robots).toContain("Allow: /");
+    expect(robots).toContain("Sitemap: https://kameli.in/sitemap.xml");
+    const sitemap = read("sitemap.xml");
+    expect(sitemap).toContain("<loc>https://kameli.in/</loc>");
+    expect(sitemap).toContain("<lastmod>2027-01-01</lastmod>");
+  });
+
+  test("OG image is 1200x630 and under 300 KB", () => {
+    const buf = fs.readFileSync(path.join(root, "og-image.png"));
+    expect(buf.readUInt32BE(16)).toBe(1200);
+    expect(buf.readUInt32BE(20)).toBe(630);
+    expect(buf.length).toBeLessThan(300 * 1024);
+  });
+
+  test("deployment and 404 assets exist", () => {
+    expect(read("cloudflare.config.ts")).toContain('domains: ["kameli.in", "www.kameli.in"]');
+    const build = read("scripts/build.mjs");
+    for (const file of ["index.html", "robots.txt", "sitemap.xml", "og-image.png", "404.html"]) {
+      expect(build).toContain(file);
+    }
+    expect(read("404.html")).toContain("noindex, follow");
+    expect(fs.existsSync(path.join(root, ".nojekyll"))).toBe(true);
+  });
+});
