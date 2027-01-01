@@ -83,11 +83,13 @@ Verification and sitemap submission are complete: Google Search Console is verif
 ### Primary — Cloudflare Workers Static Assets
 
 ```bash
-bunx cf auth login          # once per machine
+bunx cf auth login          # once per machine for local manual deploys
 bun install
 bun run deploy:dry-run
 bun run deploy:cloudflare   # builds dist/ then runs cf deploy ./dist
 ```
+
+**Automated deploy:** pushes to `master` run the `deploy` job in `.github/workflows/verify.yml` after the `verify` job succeeds. It uses the repository secret `CLOUDFLARE_API_TOKEN` (scoped to Workers Scripts Write, Workers Routes Write, DNS Write on `kameli.in`, and Account Settings Read) plus the repository variable `CLOUDFLARE_ACCOUNT_ID`. Direct pushes and merges to `master` and `dev` require the `verify` status check through GitHub branch protection.
 
 `cloudflare.config.ts` deploys the assets-only Worker `kameli-in` with custom domains `kameli.in` and `www.kameli.in`. `scripts/build.mjs` copies only the public launch files and self-hosted fonts into `dist/` so repository meta files never enter the public asset bucket. The `kameli.in` zone is active in the Kameli Cloudflare account; existing MX, SPF, DKIM and DMARC records are untouched.
 
@@ -95,9 +97,11 @@ bun run deploy:cloudflare   # builds dist/ then runs cf deploy ./dist
 
 GitHub Pages publishes the `master` branch root at <https://kameli-hq.github.io/kameli-in/>. It intentionally does not claim a custom domain so the Cloudflare Worker remains the production origin for `kameli.in`.
 
-### Theme variation — Zest first
+### Theme variation — Zest 600 OKLCH
 
-`zest.html` is the accessible orange-led variation preview at <https://kameli.in/zest> (noindex). It defines `--zest: #D94E0E` as the brand anchor and derives supporting tokens (`--zest-canvas: #B83E06`, deep, dark, soft, honey, apricot, cream) so the main canvas is Zest orange while normal text and controls pass WCAG AA contrast. Collapsed card details are `inert`, the house-link strip uses a non-landmark group, and `bun run verify` runs axe-core WCAG 2.2 AA checks on desktop and touch.
+`zest.html` is the accessible variation preview at <https://kameli.in/zest> (noindex). Its palette is authored in **OKLCH** and anchored on **Zest 600** (`--color-zest-600: oklch(62.952% 0.1704 44.83)`), with supporting Zest 500/400/300/200, Honey, Emerald, Mint, Cream, Paper, Ink, Ink 600 and Line tokens. Section surfaces alternate for depth: stage acts move Zest 600 → Zest 200 → Zest 600 (visible iris transition, no dark third act), then Cream → Zest 300 → Mint 200 → Paper → Zest 600 → Ink. On Zest 600, Ink text is used at 4.60:1 (AA normal text); buttons use Ink/Paper or Emerald 700/Cream combinations.
+
+Accessibility in the variation includes `inert` collapsed details, a non-landmark house group, dual visible focus rings, 24px+ standalone targets, reduced-motion support, and automated axe-core WCAG 2.2 AA checks on desktop and touch via `bun run verify`.
 
 ### Change flow — no releases
 
