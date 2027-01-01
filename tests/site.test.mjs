@@ -162,47 +162,14 @@ describe("Kameli launch assets", () => {
     expect(html).not.toContain("217, 95, 25");
   });
 
-  test("zest variation is a noindex accessible preview with OKLCH palette and varied surfaces", () => {
-    const zest = read("zest.html");
-    expect(zest).toContain('name="robots" content="noindex, nofollow"');
-    expect(zest).toContain('rel="canonical" href="https://kameli.in/zest"');
-    expect(zest).toContain("--color-zest-main: oklch(53.283% 0.1670 39.20)");
-    expect(zest).toContain("--color-zest-600: oklch(62.952% 0.1704 44.83)");
-    expect(zest).toContain("--color-zest-200: oklch(94.062% 0.0401 79.48)");
-    expect(zest).toContain("--color-zest-accent-text: oklch(52.032% 0.1624 39.03)");
-    expect(zest).toContain("--color-sand: oklch(91.726% 0.0133 82.40)");
-    expect(zest).toContain("--color-linen: oklch(95.603% 0.0115 84.58)");
-    expect(zest).toContain("--color-ink-deep: oklch(18.569% 0.0087 153.06)");
-    expect(zest).toContain("--color-zest-on-dark: oklch(70.378% 0.1948 41.08)");
-    expect(zest).toContain("--color-honey-200: oklch(93.024% 0.0551 81.32)");
-    expect(zest).toContain("--accent: var(--color-zest-main);");
-    expect(zest).toContain("--accent-text: var(--color-zest-accent-text);");
-    expect(zest).toContain("Stage: Act 1 main #b83e06 -> Act 2 sand #e8e3da -> Act 3 main iris over sand");
-    expect(zest).toContain("#house.statement-section {\n      background: var(--color-sand);");
-    expect(zest).toContain("#ventures.ventures-section {\n      background: var(--color-sand);");
-    expect(zest).toContain("--bg-card-dark: var(--color-ink-deep);");
-    expect(zest).toContain("--bg-card-light: var(--color-linen);");
-    expect(zest).toContain("--accent-on-dark: var(--color-zest-on-dark);");
-    expect(zest).toContain("#about.statement-section {\n      background: var(--color-sand);");
-    expect(zest).toContain("#faq.faq-section {\n      background: var(--color-honey-200);");
-    expect(zest).toContain(".header-strip.is-act2 {\n      color: var(--color-zest-accent-text);");
-    for (const oldHex of ["#8F2F04", "#24130B", "#F6E7D8", "#FFB27A", "#115531", "#217B4F", "#2A9D67", "#CCEEDA"]) {
-      expect(zest.toUpperCase()).not.toContain(oldHex.toUpperCase());
-    }
-    expect(zest.toLowerCase()).not.toContain("emerald");
-    expect(zest.toLowerCase()).not.toContain("mint");
-    expect(zest.toLowerCase()).not.toContain("17, 85, 49");
-    expect(zest.toLowerCase()).not.toContain("#d95f19");
-    expect(zest.toLowerCase()).not.toContain("#d94e0e");
-    expect(zest).not.toContain("217, 95, 25");
-    expect(zest).toContain(".header-strip.is-on-main,");
-    expect(zest).toContain(".header-strip.is-on-dark {");
-    expect(zest).toContain("color: var(--color-paper);");
-    expect(zest).toContain("background: transparent;");
-    expect(zest).toContain('aria-hidden="true" inert');
-    expect(zest).toContain('role="group" aria-label="Direct links to Kameli destinations"');
-    expect(read("package.json")).toContain("smoke:zest");
-    expect(read("sitemap.xml")).not.toContain("zest.html");
+  test("retired /zest preview mirror is absent from the repo and deploy build", () => {
+    expect(fs.existsSync(path.join(root, "zest.html"))).toBe(false);
+    expect(read("scripts/build.mjs")).not.toContain("zest.html");
+    expect(read("scripts/smoke-zest.mjs")).not.toContain("zest.html");
+    expect(read("README.md")).not.toContain("zest.html");
+    expect(html).not.toContain("zest.html");
+    expect(html).not.toContain("/zest");
+    expect(read("sitemap.xml")).not.toContain("zest");
   });
 
   test("CI runs touch smoke, deploys master to Cloudflare, and never publishes releases", () => {
@@ -247,7 +214,6 @@ describe("Kameli launch assets", () => {
     const build = read("scripts/build.mjs");
     for (const file of [
       "index.html",
-      "zest.html",
       "robots.txt",
       "sitemap.xml",
       "og-image.png",
