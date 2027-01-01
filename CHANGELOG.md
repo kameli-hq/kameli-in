@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- Closed the `@media (hover: hover) and (pointer: fine)` custom-cursor block before the header and main styles, restoring full mobile styles on touch devices where the media query does not match.
+
 ## [1.0.0] - 2027-01-01
 
 ### Added
