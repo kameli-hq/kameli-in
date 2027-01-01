@@ -1,15 +1,10 @@
 # Changelog
 
-All notable changes to the Kameli corporate site are documented here.
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses [Semantic Versioning](https://semver.org/).
+All notable changes to the Kameli corporate site are recorded here as an
+unreleased rolling log. This repository does not create versioned GitHub
+Releases or tags; `master` is deployed continuously.
 
-## [Unreleased]
-
-### Fixed
-
-- Closed the `@media (hover: hover) and (pointer: fine)` custom-cursor block before the header and main styles, restoring full mobile styles on touch devices where the media query does not match.
-
-## [1.0.0] - 2027-01-01
+## Unreleased
 
 ### Added
 
@@ -19,3 +14,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Launch companion files: `robots.txt`, `sitemap.xml`, branded `404.html`, `.nojekyll`.
 - Cloudflare Workers Static Assets config (`cloudflare.config.ts`) targeting `kameli.in` and `www.kameli.in`, plus a `scripts/build.mjs` asset packager for clean `dist/` deploys and GitHub Pages backup setup.
 - Verification suite (`tests/site.test.mjs`), secret scan (`scripts/secret-scan.mjs`), static preview server (`scripts/serve.mjs`), README, changelog, and proprietary license notice.
+- GitHub Actions `Verify` workflow running tests, secret scan, build and Pixel 7 touch-emulation smoke (`scripts/smoke-touch.mjs`) on pushes and pull requests to `dev` and `master`; merged head branches auto-delete.
+
+### Fixed
+
+- Closed the `@media (hover: hover) and (pointer: fine)` custom-cursor block before the header and main styles, restoring full mobile styles on touch devices where the media query does not match.
+- Bundled the self-hosted Clash Grotesk, Epilogue and Mayonice font files under `public/fonts/v1/` and corrected `@font-face` URLs so fonts load on Cloudflare and GitHub Pages without 404s.
+- Removed versioned release/tag artifacts and release docs; `kameli.in` now ships continuously from `master` with no GitHub Releases or release packages.
