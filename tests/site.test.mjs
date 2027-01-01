@@ -131,6 +131,7 @@ describe("Kameli launch assets", () => {
     }
     expect(zest.toLowerCase()).not.toContain("emerald");
     expect(zest.toLowerCase()).not.toContain("mint");
+    expect(zest.toLowerCase()).not.toContain("17, 85, 49");
     expect(zest).toContain(".header-strip.is-on-zest .brand-mark");
     expect(zest).toContain(".header-strip.is-on-dark .brand-mark");
     expect(zest).toContain("background: transparent;");
