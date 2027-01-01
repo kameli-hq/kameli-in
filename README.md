@@ -99,7 +99,7 @@ GitHub Pages publishes the `master` branch root at <https://kameli-hq.github.io/
 
 ### Theme variation — Zest 600 OKLCH
 
-`zest.html` is the accessible variation preview at <https://kameli.in/zest> (noindex). Its palette is authored in **OKLCH** and anchored on **Zest 600** (`--color-zest-600: oklch(62.952% 0.1704 44.83)`), with supporting Zest 500/400/300/200, Honey, Emerald, Mint, Cream, Paper, Ink, Ink 600 and Line tokens. Section surfaces alternate for depth: stage acts move Zest 600 → Zest 200 → Zest 600 (visible iris transition, no dark third act), then Cream → Zest 300 → Mint 200 → Paper → Zest 600 → Ink. On Zest 600, Ink text is used at 4.60:1 (AA normal text); buttons use Ink/Paper or Emerald 700/Cream combinations.
+`zest.html` is the accessible variation preview at <https://kameli.in/zest> (noindex). Its palette is authored in **OKLCH** and anchored on **Zest 600** (`--color-zest-600: oklch(62.952% 0.1704 44.83)`), with supporting Zest 500/400/300/200, Honey 400/200, Cream, Paper, Ink, Ink 600 and Line tokens. Green/emerald/mint tones are intentionally not used in this variation. Section surfaces alternate for depth: stage acts move Zest 600 → Zest 200 → Zest 600 (visible iris transition, no dark third act), then Cream → Zest 300 → Honey 200 → Paper → Zest 600 → Ink. On Zest 600, Ink text is used at 4.60:1 (AA normal text); buttons and hovers use Ink/Cream or Ink/Paper combinations, and large accent words use Zest 600.
 
 Accessibility in the variation includes `inert` collapsed details, a non-landmark house group, dual visible focus rings, 24px+ standalone targets, reduced-motion support, and automated axe-core WCAG 2.2 AA checks on desktop and touch via `bun run verify`.
 
