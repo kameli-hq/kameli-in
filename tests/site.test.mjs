@@ -128,10 +128,18 @@ describe("Kameli launch assets", () => {
     expect(zest).toContain("--color-zest-200: oklch(94.062% 0.0401 79.48)");
     expect(zest).toContain("--color-zest-accent-text: oklch(52.032% 0.1624 39.03)");
     expect(zest).toContain("--color-sand: oklch(91.726% 0.0133 82.40)");
+    expect(zest).toContain("--color-linen: oklch(95.603% 0.0115 84.58)");
+    expect(zest).toContain("--color-ink-deep: oklch(18.569% 0.0087 153.06)");
+    expect(zest).toContain("--color-zest-on-dark: oklch(70.378% 0.1948 41.08)");
     expect(zest).toContain("--color-honey-200: oklch(93.024% 0.0551 81.32)");
     expect(zest).toContain("--accent: var(--color-zest-main);");
     expect(zest).toContain("--accent-text: var(--color-zest-accent-text);");
     expect(zest).toContain("Stage: Act 1 main #b83e06 -> Act 2 sand #e8e3da -> Act 3 main iris over sand");
+    expect(zest).toContain("#house.statement-section {\n      background: var(--color-sand);");
+    expect(zest).toContain("#ventures.ventures-section {\n      background: var(--color-sand);");
+    expect(zest).toContain("--bg-card-dark: var(--color-ink-deep);");
+    expect(zest).toContain("--bg-card-light: var(--color-linen);");
+    expect(zest).toContain("--accent-on-dark: var(--color-zest-on-dark);");
     expect(zest).toContain("#about.statement-section {\n      background: var(--color-sand);");
     expect(zest).toContain("#faq.faq-section {\n      background: var(--color-honey-200);");
     expect(zest).toContain(".header-strip.is-act2 {\n      color: var(--color-zest-accent-text);");
