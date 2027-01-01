@@ -131,6 +131,9 @@ describe("Kameli launch assets", () => {
     }
     expect(zest.toLowerCase()).not.toContain("emerald");
     expect(zest.toLowerCase()).not.toContain("mint");
+    expect(zest).toContain(".header-strip.is-on-zest .brand-mark");
+    expect(zest).toContain(".header-strip.is-on-dark .brand-mark");
+    expect(zest).toContain("background: transparent;");
     expect(zest).toContain('aria-hidden="true" inert');
     expect(zest).toContain('role="group" aria-label="Direct links to Kameli destinations"');
     expect(read("package.json")).toContain("smoke:zest");

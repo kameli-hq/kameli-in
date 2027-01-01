@@ -1935,6 +1935,10 @@
       outline-color: var(--color-ink);
       box-shadow: 0 0 0 4px var(--color-paper);
     }
+    .header-strip.is-on-dark :focus-visible {
+      outline-color: var(--color-cream);
+      box-shadow: 0 0 0 4px var(--color-ink);
+    }
 
     .skip-link {
       background: var(--color-ink);
@@ -1945,26 +1949,41 @@
       outline-offset: 3px;
     }
 
-    /* Header: Ink on Zest 600 (4.60:1), Ink on Act 2 light surface, opaque Paper when scrolled. */
+    /* Header: always transparent — logo and nav tones morph with the section underneath. */
     .header-strip,
     .header-strip.is-act2,
     .header-strip.is-act3 {
       color: var(--color-ink);
+      background: transparent;
     }
     .header-strip.is-scrolled,
     .header-strip.is-scrolled-on-accent {
-      background: color-mix(in oklch, var(--color-paper) 94%, transparent);
+      background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-bottom-color: transparent;
       color: var(--color-ink);
-      border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 18%, transparent);
     }
-    .hdr-letter.is-hot,
-    .header-strip.is-act3 .hdr-letter.is-hot {
-      fill: var(--color-paper);
+    .header-strip.is-on-dark {
+      color: var(--color-cream);
     }
-    .header-strip.is-act2 .hdr-letter.is-hot,
-    .header-strip.is-scrolled .hdr-letter.is-hot,
-    .header-strip.is-scrolled-on-accent .hdr-letter.is-hot {
+    .brand-mark {
+      color: var(--color-ink);
+    }
+    .header-strip.is-on-zest .brand-mark {
+      color: var(--color-paper);
+    }
+    .header-strip.is-on-dark .brand-mark {
+      color: var(--color-cream);
+    }
+    .hdr-letter.is-hot {
       fill: var(--color-zest-600);
+    }
+    .header-strip.is-on-zest .hdr-letter.is-hot {
+      fill: var(--color-ink);
+    }
+    .header-strip.is-on-dark .hdr-letter.is-hot {
+      fill: var(--color-honey-400);
     }
 
     @media (max-width: 680px) {
@@ -3156,6 +3175,7 @@
 
       function syncActChrome(nextAct) {
         if (stage) stage.dataset.act = String(nextAct);
+        updateScrolledHeader();
         headerStrip.classList.toggle("is-act2", nextAct === 2 && !unlocked);
         headerStrip.classList.toggle("is-act3", nextAct === 3 && !unlocked);
         if (actRail) {
@@ -3432,16 +3452,28 @@
        * 6. Header state while scrolling
        * ─────────────────────────────────────────────────────────────────────── */
       function updateScrolledHeader() {
+        if (!headerStrip) return;
+        headerStrip.classList.remove("is-scrolled", "is-scrolled-on-accent");
         if (!unlocked) {
-          headerStrip.classList.remove("is-scrolled", "is-scrolled-on-accent");
+          headerStrip.classList.toggle("is-on-zest", act !== 2);
+          headerStrip.classList.remove("is-on-dark");
           return;
         }
-        var stageBottom = stage.getBoundingClientRect().bottom;
-        var y = window.scrollY;
-        var overAccent = stageBottom > 68;
-        headerStrip.classList.toggle("is-act3", overAccent);
-        headerStrip.classList.toggle("is-scrolled", y > 24);
-        headerStrip.classList.toggle("is-scrolled-on-accent", y > 24 && overAccent);
+        var probe = 44;
+        var overFooter = false;
+        var overZest = false;
+        var footerEl = document.getElementById("visit");
+        if (footerEl && footerEl.getBoundingClientRect().top <= probe) overFooter = true;
+        if (!overFooter) {
+          var wallEl = document.getElementById("wall-section");
+          var wallRect = wallEl ? wallEl.getBoundingClientRect() : null;
+          if (wallRect && wallRect.top <= probe && wallRect.bottom > probe) overZest = true;
+          var stageRect = stage ? stage.getBoundingClientRect() : null;
+          if (stageRect && stageRect.top <= probe && stageRect.bottom > probe) overZest = true;
+        }
+        headerStrip.classList.toggle("is-on-zest", overZest);
+        headerStrip.classList.toggle("is-on-dark", overFooter);
+        headerStrip.classList.toggle("is-act3", overZest);
       }
       window.addEventListener("scroll", updateScrolledHeader, { passive: true });
 
