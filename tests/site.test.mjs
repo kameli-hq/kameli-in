@@ -119,24 +119,32 @@ describe("Kameli launch assets", () => {
     expect(closes).toBe(opens);
   });
 
-  test("zest variation is a noindex accessible preview with inert collapsed details", () => {
+  test("zest variation is a noindex accessible preview with OKLCH palette and varied surfaces", () => {
     const zest = read("zest.html");
     expect(zest).toContain('name="robots" content="noindex, nofollow"');
     expect(zest).toContain('rel="canonical" href="https://kameli.in/zest"');
-    expect(zest).toContain("--zest: #D94E0E");
-    expect(zest).toContain("--zest-canvas: #B83E06");
+    expect(zest).toContain("--color-zest-600: oklch(62.952% 0.1704 44.83)");
+    expect(zest).toContain("--color-zest-200: oklch(94.062% 0.0401 79.48)");
+    expect(zest).toContain("Stage: Act 1 Zest 600 -> Act 2 Zest 200 -> Act 3 Zest 600 iris");
+    for (const oldHex of ["#B83E06", "#8F2F04", "#24130B", "#F6E7D8", "#FFB27A"]) {
+      expect(zest.toUpperCase()).not.toContain(oldHex.toUpperCase());
+    }
     expect(zest).toContain('aria-hidden="true" inert');
     expect(zest).toContain('role="group" aria-label="Direct links to Kameli destinations"');
     expect(read("package.json")).toContain("smoke:zest");
     expect(read("sitemap.xml")).not.toContain("zest.html");
   });
 
-  test("CI runs touch smoke and never publishes releases", () => {
+  test("CI runs touch smoke, deploys master to Cloudflare, and never publishes releases", () => {
     const workflow = read(".github/workflows/verify.yml");
     expect(workflow).toContain("pull_request");
     expect(workflow).toContain("playwright install");
     expect(workflow).toContain("bun run verify");
     expect(workflow).toContain("contents: read");
+    expect(workflow).toContain("needs: verify");
+    expect(workflow).toContain("github.ref == 'refs/heads/master'");
+    expect(workflow).toContain("CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}");
+    expect(workflow).toContain("bun run deploy:cloudflare");
     expect(workflow.toLowerCase()).not.toContain("gh release");
     expect(workflow).not.toMatch(/tags:/);
     expect(workflow).not.toMatch(/release:/);

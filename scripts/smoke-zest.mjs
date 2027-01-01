@@ -65,7 +65,7 @@ async function audit(label, contextOptions, afterLoad) {
     };
   });
   if (state.ruleCount < 200) failures.push(`${label}: CSS parsed ${state.ruleCount} rules`);
-  if (state.bodyBg !== "rgb(184, 62, 6)") failures.push(`${label}: body bg is ${state.bodyBg}`);
+  if (!state.bodyBg.includes("0.62952") || !state.bodyBg.includes("0.1704")) failures.push(`${label}: body bg is ${state.bodyBg}, expected Zest 600 OKLCH 0.62952 0.1704 44.83`);
   if (state.headerPosition !== "fixed") failures.push(`${label}: header position is ${state.headerPosition}`);
   if (state.scrollWidth !== state.clientWidth) failures.push(`${label}: horizontal overflow ${state.scrollWidth} > ${state.clientWidth}`);
   if (state.robots !== "noindex, nofollow") failures.push(`${label}: robots meta is ${state.robots}`);

@@ -8,7 +8,7 @@ Releases or tags; `master` is deployed continuously.
 
 ### Added
 
-- Zest-first accessible theme variation (`zest.html`): orange-led palette anchored on `--zest` with supporting deep zest, warm dark ink, soft peach, honey and apricot tokens; includes noindex preview metadata, inert collapsed details, top-level group semantics, automated axe-core WCAG 2.2 AA smoke and Playwright contrast audit.
+- Zest 600 accessible theme variation (`zest.html`): palette authored in OKLCH anchored on Zest 600 (`#d95f19`), supporting Zest 500→200, Honey, Emerald, Mint, Cream, Paper, Ink, Ink 600 and Line tokens; alternating section surfaces for depth (Cream → Zest 300 → Mint 200 → Paper → Zest 600 → Ink), distinct Act 1 Zest 600 / Act 2 Zest 200 / Act 3 Zest 600 iris transition (no dark third act), inert collapsed details, group semantics, automated axe-core WCAG 2.2 AA smoke and Playwright contrast audit.
 - Single-page Kameli corporate identity site (`index.html`) with kinetic three-act intro, house manifesto, alternating dark/light house cards for Kameli Cafe, Kameli Instant Coffee, Kameli Studio and Corporate Gifting & Wholesale, direct house seals, visible FAQ, and physics serif footer.
 - Reader-first copy refresh across the house statement, house cards, about section, CTA labels and FAQ: direct product facts, lived-moment benefits, and clearer B2B next step.
 - Search and AI discovery layer: canonical URL, index/follow robots meta, Open Graph/Twitter metadata, 1200×630 `og-image.png`, expanded JSON-LD `@graph` (`Organization`, `WebSite`, `WebPage`, `ItemList`, `FAQPage`), and matching visible FAQ answers.
@@ -16,9 +16,11 @@ Releases or tags; `master` is deployed continuously.
 - Cloudflare Workers Static Assets config (`cloudflare.config.ts`) targeting `kameli.in` and `www.kameli.in`, plus a `scripts/build.mjs` asset packager for clean `dist/` deploys and GitHub Pages backup setup.
 - Verification suite (`tests/site.test.mjs`), secret scan (`scripts/secret-scan.mjs`), static preview server (`scripts/serve.mjs`), README, changelog, and proprietary license notice.
 - GitHub Actions `Verify` workflow running tests, secret scan, build and Pixel 7 touch-emulation smoke (`scripts/smoke-touch.mjs`) on pushes and pull requests to `dev` and `master`; merged head branches auto-delete.
+- Automated Cloudflare deploy job on `master` after `Verify` succeeds, using the `CLOUDFLARE_API_TOKEN` repository secret and `CLOUDFLARE_ACCOUNT_ID` variable; branch protection requires the `verify` check on `master` and `dev`.
 
 ### Fixed
 
 - Closed the `@media (hover: hover) and (pointer: fine)` custom-cursor block before the header and main styles, restoring full mobile styles on touch devices where the media query does not match.
 - Bundled the self-hosted Clash Grotesk, Epilogue and Mayonice font files under `public/fonts/v1/` and corrected `@font-face` URLs so fonts load on Cloudflare and GitHub Pages without 404s.
+- Rebuilt the Zest variation around the supplied OKLCH palette only, removed previous variation colors, varied section surfaces for depth, and replaced the dark Act 3 background with Zest 600 over a light Act 2 so the iris transition reads clearly.
 - Removed versioned release/tag artifacts and release docs; `kameli.in` now ships continuously from `master` with no GitHub Releases or release packages.
